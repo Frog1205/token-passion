@@ -1,0 +1,42 @@
+{
+  "book": 1,
+  "latest": 1,
+  "rounds": [
+    {
+      "n": 1,
+      "date": "2027-01-01",
+      "kind": "site",
+      "target": "label-content-name-mismatch",
+      "title": "去掉语言切换按钮上覆盖可见文字的 aria-label",
+      "verdict": "win",
+      "why": "问题分 85 → 13",
+      "before": 85,
+      "after": 13,
+      "book": 1
+    },
+    {
+      "n": 2,
+      "date": "2027-01-01",
+      "kind": "site",
+      "target": "color-contrast",
+      "title": "把命令复制按钮改为朱红底深墨字",
+      "verdict": "win",
+      "why": "问题分 13 → 4",
+      "before": 13,
+      "after": 4,
+      "book": 1
+    },
+    {
+      "n": 3,
+      "date": "2027-01-01",
+      "kind": "site",
+      "target": "tap-small",
+      "title": "把复选框本身放大到 36px",
+      "verdict": "lose",
+      "why": "人工撤回：外层 label 已有 48px 可点，是体检误判；放大后没有好处还难看。体检已修正",
+      "before": 4,
+      "after": 4,
+      "book": 1
+    }
+  ]
+}

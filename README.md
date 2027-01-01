@@ -48,6 +48,21 @@ To run it now, open [Actions → Update models and prices](https://github.com/Fr
 npm run update -- --dry
 ```
 
+## Self-improvement (RSI)
+
+Every Wednesday and Saturday the site checks itself (`.github/workflows/rsi.yml`):
+
+1. Measure problems: accessibility, contrast, small tap targets, overflow, errors.
+2. Ask a model for one change and test it in isolation.
+3. Keep it only if the score improves. Every result goes to `rsi/log.json`.
+4. Every four rounds it rewrites its own playbook, `rsi/playbook.md`, from that record. A worse version is rolled back.
+
+It cannot touch the tests, guardrails, measurements, data or workflows.
+
+**Turn on:** add `RSI_API_KEY` under [Settings → Secrets and variables → Actions](https://github.com/Frog1205/token-passion/settings/secrets/actions). MiniMax is the default. For another OpenAI-compatible model, set the variables `RSI_BASE_URL` and `RSI_MODEL`. **Turn off:** delete the key.
+
+**Wishes:** the owner opens an issue and adds the `rsi` label. The result waits on its own branch for the owner to decide.
+
 Taking over this project? Start with [AGENTS.md](AGENTS.md).
 
 ## Layout

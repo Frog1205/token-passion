@@ -24,3 +24,10 @@
 - 变化超过 3 倍（换版本时 6 倍）、读不到、疑似下架、需要核对特殊规则的，不动数据，写进一条 Issue。
 - 全新的系列不会自动加。要加：在 `data/prices.json` 或 `data/video.json` 加一项，再到 `scripts/update.mjs` 的 `slots` 或 `videoSlots` 登记。
 - 不自动更新的：套餐月费、工具排行、全球用量、分词倍数。建议每季度人工查一次。
+
+## 自我改进（RSI）
+`.github/workflows/rsi.yml` 分三段：think（有模型密钥，只读）、verify（运行改动，没有密钥）、land（能写仓库，不运行改动）。逻辑在 `scripts/rsi/loop.mjs`，体检在 `scripts/rsi/measure.mjs`。
+- 别把这三段合并，也别把 `test/`、`scripts/`、`rsi/`、`.github/` 加进可改范围：那样它就能给自己放水。
+- 它只会改进量得出来的东西。想让它改进别的方面，先在 `measure.mjs` 里加一把尺子。
+- 许愿只认站主本人开的、贴了 `rsi` 标签的 Issue。
+- 页面上不出现「示例」「例如」这类模板字样。没有真实数据时说清是假想的。

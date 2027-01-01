@@ -1,0 +1,104 @@
+# 递归式自我改进：体检 → 模型提一个改动 → 隔离验证 → 真的变好才上线 → 记录成败 → 用战绩改写自己的工作手册。
+# Recursive self-improvement: measure, propose one change, verify in isolation, keep it only if the score improves,
+# log the result, and revise its own playbook from that record.
+#
+# 启用：Settings → Secrets and variables → Actions 里加 RSI_API_KEY（MiniMax 或任何兼容 OpenAI 接口的模型）。
+# 换模型：同一页的 Variables 里设 RSI_BASE_URL 和 RSI_MODEL。停用：删掉这个密钥。
+name: RSI
+on:
+  schedule:
+    - cron: '41 2 * * 3,6' # 每周三、周六 02:41 UTC
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: rsi, cancel-in-progress: false }
+env: { TOOLS: playwright@1.66.1 axe-core@4.14.1 }
+jobs:
+  think: # 有模型密钥，只能读仓库
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions: { contents: read, issues: read }
+    outputs: { kind: '${{ steps.p.outputs.kind }}' }
+    steps:
+      - id: key
+        run: if [ -n "$K" ]; then echo ok=1 >> "$GITHUB_OUTPUT"; else echo "还没设置 RSI_API_KEY，这轮不运行 / RSI_API_KEY is not set, nothing to do" >> "$GITHUB_STEP_SUMMARY"; fi
+        env: { K: '${{ secrets.RSI_API_KEY }}' }
+      - uses: actions/checkout@v7
+        if: steps.key.outputs.ok
+        with: { ref: main, persist-credentials: false }
+      - uses: actions/setup-node@v7
+        if: steps.key.outputs.ok
+        with: { node-version: 22 }
+      - name: Measure
+        if: steps.key.outputs.ok
+        run: |
+          mkdir -p "$RUNNER_TEMP/tools" "$RUNNER_TEMP/rsi" && cd "$RUNNER_TEMP/tools" && npm init -y >/dev/null && npm i --ignore-scripts $TOOLS && npx playwright install --with-deps chromium
+          cd "$GITHUB_WORKSPACE" && RSI_MODULES="$RUNNER_TEMP/tools/x.js" node scripts/rsi/measure.mjs "$RUNNER_TEMP/rsi/before.json"
+      - name: Wishes # 只认站主自己写、并且贴了 rsi 标签的 Issue
+        if: steps.key.outputs.ok
+        run: gh api "repos/$GITHUB_REPOSITORY/issues?state=open&labels=rsi&creator=$GITHUB_REPOSITORY_OWNER&sort=created&direction=asc" --jq '[.[]|select(.pull_request|not)|{number,title,body}]' > "$RUNNER_TEMP/wishes.json"
+        env: { GH_TOKEN: '${{ github.token }}' }
+      - id: p
+        name: Propose
+        if: steps.key.outputs.ok
+        run: |
+          node scripts/rsi/loop.mjs propose "$RUNNER_TEMP/rsi/before.json" "$RUNNER_TEMP/rsi/proposal.json" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "kind=$(node -p 'JSON.parse(require("fs").readFileSync(process.argv[1])).kind' "$RUNNER_TEMP/rsi/proposal.json")" >> "$GITHUB_OUTPUT"
+        env: { RSI_API_KEY: '${{ secrets.RSI_API_KEY }}', RSI_BASE_URL: '${{ vars.RSI_BASE_URL }}', RSI_MODEL: '${{ vars.RSI_MODEL }}', RSI_WISHES: '${{ runner.temp }}/wishes.json' }
+      - uses: actions/upload-artifact@v7
+        if: steps.key.outputs.ok
+        with: { name: proposal, path: '${{ runner.temp }}/rsi' }
+  verify: # 运行改过的代码：没有密钥，也不能写仓库
+    needs: think
+    if: contains(fromJSON('["site","wish"]'), needs.think.outputs.kind)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: main, persist-credentials: false }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v8
+        with: { name: proposal, path: '${{ runner.temp }}/rsi' }
+      - name: Try the change
+        continue-on-error: true
+        run: |
+          mkdir -p "$RUNNER_TEMP/tools" "$RUNNER_TEMP/out" && cd "$RUNNER_TEMP/tools" && npm init -y >/dev/null && npm i --ignore-scripts $TOOLS && npx playwright install --with-deps chromium
+          cd "$GITHUB_WORKSPACE" && node scripts/rsi/loop.mjs apply "$RUNNER_TEMP/rsi/proposal.json"
+          npm run check && npm test && RSI_MODULES="$RUNNER_TEMP/tools/x.js" node scripts/rsi/measure.mjs "$RUNNER_TEMP/out/after.json"
+      - uses: actions/upload-artifact@v7
+        with: { name: result, path: '${{ runner.temp }}/out', if-no-files-found: ignore }
+  land: # 能写仓库：不运行改过的代码，只比较结果
+    needs: [think, verify]
+    if: always() && needs.think.result == 'success' && contains(fromJSON('["site","wish","self"]'), needs.think.outputs.kind)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: write, issues: write, actions: write }
+    env: { GH_TOKEN: '${{ github.token }}' }
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: main }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v8
+        with: { name: proposal, path: '${{ runner.temp }}/rsi' }
+      - uses: actions/download-artifact@v8
+        continue-on-error: true
+        with: { name: result, path: '${{ runner.temp }}/rsi' }
+      - name: Decide, record and deploy
+        run: |
+          set -euo pipefail
+          R="$RUNNER_TEMP/rsi"; export RSI_MSG="$RUNNER_TEMP/msg"; get() { node -p 'JSON.parse(require("fs").readFileSync(process.argv[1]))[process.argv[2]] ?? ""' "$R/$1" "$2"; }
+          node scripts/rsi/loop.mjs decide "$R/proposal.json" "$R/before.json" "$R/after.json" "$R/verdict.json" | tee -a "$GITHUB_STEP_SUMMARY"
+          V=$(get verdict.json verdict); N=$(get proposal.json issue)
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if [ "$V" = human ]; then
+            git switch -qc "rsi/wish-$N"; node scripts/rsi/loop.mjs apply "$R/proposal.json"; git add src; git commit -qm "RSI: wish $N"; git push -qf origin "rsi/wish-$N"; git switch -q main
+          fi
+          if [ "$V" = win ]; then node scripts/rsi/loop.mjs apply "$R/proposal.json"; fi
+          node scripts/rsi/loop.mjs record "$R/proposal.json" "$R/verdict.json"
+          git add src rsi; git commit -qF "$RSI_MSG"; git pull -q --rebase origin main; git push -q origin HEAD:main
+          if [ "$V" = win ] && [ "$(get proposal.json kind)" = site ]; then gh workflow run site.yml --ref main; fi
+          if [ -n "$N" ]; then
+            if [ "$V" = human ]; then echo "做好了，还没上线。看改动并决定：$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...rsi/wish-$N?expand=1" > "$RUNNER_TEMP/c.md"; else { echo "这次没做成："; get verdict.json why; echo; echo "改写一下再贴一次 rsi 标签，可以重试。"; } > "$RUNNER_TEMP/c.md"; fi
+            gh issue comment "$N" --body-file "$RUNNER_TEMP/c.md"; gh api -X DELETE "repos/$GITHUB_REPOSITORY/issues/$N/labels/rsi"
+          fi

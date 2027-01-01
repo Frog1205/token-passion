@@ -15,7 +15,7 @@ export default function (root) {
   <section class="band books"><div id="list" class="list"></div><article id="one"></article></section>
   <section class="band tint" id="write"><h2 class="up">${tr('献一条焚诀')}</h2>
     <form class="form two" id="f">
-      <label>${tr('诀名')}<input id="w-name" name="name" maxlength="40" required value="${esc(d.name)}" placeholder="${tr('比如：一事一炉诀')}"></label>
+      <label>${tr('诀名')}<input id="w-name" name="name" maxlength="40" required value="${esc(d.name)}" placeholder="${tr('一事一炉诀')}"></label>
       <label>${tr('目的')}<select id="w-goal" name="goal">${goals.slice(1).map(([k, n]) => `<option value="${k}" ${d.goal === k ? 'selected' : ''}>${tr(n)}</option>`).join('')}</select></label>
       <label>${tr('一句心法')}<input id="w-motto" name="motto" maxlength="100" required value="${esc(d.motto)}" placeholder="${tr('换一件事，就开一个新对话。')}"></label>
       <label>${tr('署名')}<input id="w-author" name="author" maxlength="30" required value="${esc(d.author)}" placeholder="${tr('昵称')}"></label>

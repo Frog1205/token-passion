@@ -40,7 +40,7 @@ export default function (root) {
   let cur = size(at);
   function pick() {
     const l = levels[at], mine = at === L.index;
-    $('#who', root).textContent = mine ? (ledger.isSample ? tr('示例账本，本月 {0} token', fmt(t.tokens)) : tr('你，本月 {0} token', fmt(t.tokens))) : tr('每月 {0}', range(at));
+    $('#who', root).textContent = mine ? (ledger.isSample ? tr('假想的重度玩家，本月 {0} token', fmt(t.tokens)) : tr('你，本月 {0} token', fmt(t.tokens))) : tr('每月 {0}', range(at));
     $('#name', root).innerHTML = ignite(l.name);
     $('#line', root).textContent = l.line;
     $('#gap', root).textContent = mine ? (L.next ? tr('距「{0}」还差 {1}', L.next.name, fmt(L.gap)) : tr('最高一级')) : at > L.index ? tr('还差 {0}', fmt(l.min - t.tokens)) : tr('已达到');

@@ -52,6 +52,21 @@ GitHub Pages 在国内有时较慢。`npm run build` 生成的 `dist/` 是纯静
 npm run update -- --dry
 ```
 
+## 自我改进（RSI）
+
+每周三、周六，网站给自己体检一次（`.github/workflows/rsi.yml`）：
+
+1. 量出问题：无障碍、对比度、手机上太小的按钮、溢出、报错。
+2. 让模型提一个改动，在隔离环境里测试。
+3. 分数变好才上线，否则放弃。成败都记在 `rsi/log.json`。
+4. 每四轮，它按战绩重写自己的工作手册 `rsi/playbook.md`。新版不如旧版就退回。
+
+它改不了测试、护栏、体检标准、数据和工作流。
+
+**启用**：在 [Settings → Secrets and variables → Actions](https://github.com/Frog1205/token-passion/settings/secrets/actions) 加一个 `RSI_API_KEY`，默认用 MiniMax。换别家兼容 OpenAI 接口的模型，在 Variables 里设 `RSI_BASE_URL` 和 `RSI_MODEL`。**停用**：删掉密钥。
+
+**许愿**：站主自己开一条 Issue，贴上 `rsi` 标签。它做好后放在单独的分支，等站主决定。
+
 换人或换 AI 工具接手，先看 [AGENTS.md](AGENTS.md)。
 
 ## 目录

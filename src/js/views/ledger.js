@@ -25,7 +25,7 @@ export default function (root) {
     <canvas id="river" role="img"></canvas><p class="empty" id="dry" hidden></p><div id="parts" class="parts"></div><ul id="tips" class="tips"></ul></section>
   <section class="band tint"><div class="bar-head"><h2>${tr('我的账本')}</h2><p id="sample" class="note"></p></div>
     <div id="rows"></div>
-    <div class="acts"><button class="btn" id="add" type="button">${tr('加一笔')}</button><button class="btn ghost" id="clear" type="button">${tr('清空')}</button><button class="btn ghost" id="demo" type="button">${tr('换回示例')}</button></div></section>
+    <div class="acts"><button class="btn" id="add" type="button">${tr('加一笔')}</button><button class="btn ghost" id="clear" type="button">${tr('清空')}</button><button class="btn ghost" id="demo" type="button">${tr('看重度玩家')}</button></div></section>
   <section class="band cols"><div><h2>${tr('添加工具')}</h2>
       <div class="form two"><label>${tr('工具')}<select id="q-tool">${domains.map(([k, n]) => `<optgroup label="${tr(n)}">${data.tools.filter((x) => x.kind === k).map((x) => `<option value="${esc(x.name)}">${esc(tr(x.name))}</option>`).join('')}</optgroup>`).join('')}</select></label>
       <label>${tr('套餐')}<select id="q-plan"></select></label>
@@ -47,7 +47,7 @@ export default function (root) {
     if (!S.children.length) S.innerHTML = ['本月 token', '本月花费', '每百万 token 均价', '当前等级'].map((n) => `<div><b></b><span>${tr(n)}</span></div>`).join('');
     const B = $$('b', S);
     roll(B[0], t.tokens, fmt); roll(B[1], t.usd, money); roll(B[2], t.tokens ? t.usd / (t.tokens / 1e6) : 0, money); B[3].textContent = L.level.name;
-    $('#sample', root).textContent = ledger.isSample ? tr('示例数据') : tr('只保存在你的浏览器里');
+    $('#sample', root).textContent = ledger.isSample ? tr('假想的重度玩家') : tr('只保存在你的浏览器里');
     $$('[data-val]', root).forEach((b) => b.setAttribute('aria-pressed', b.dataset.val === view.val));
     net = flow(rows, view.val);
     const cv = $('#river', root), dry = $('#dry', root);
@@ -85,7 +85,7 @@ export default function (root) {
   const push = (r) => { rows = [...rows, r]; save(); table(); };
   $('#add', root).onclick = () => { push({ tool: '', purpose: '写功能', kind: '订阅', usd: 0, tokens: 0 }); $(`#t${rows.length - 1}`, root).focus(); };
   $('#clear', root).onclick = () => swap([], tr('账本已清空'));
-  $('#demo', root).onclick = () => { const old = rows, was = ledger.isSample; ledger.reset(); rows = ledger.rows; out(); table(); if (!was) toast(tr('已换回示例'), tr('撤销'), () => { rows = old; save(); table(); }); };
+  $('#demo', root).onclick = () => { const old = rows, was = ledger.isSample; ledger.reset(); rows = ledger.rows; out(); table(); if (!was) toast(tr('已换成重度玩家'), tr('撤销'), () => { rows = old; save(); table(); }); };
   $$('[data-val]', root).forEach((b) => { b.onclick = () => { view.val = b.dataset.val; store.set('ledgerView', view); out(); }; });
 
   // 选工具 → 列出它的套餐
@@ -97,7 +97,7 @@ export default function (root) {
   $('#q-add', root).onclick = () => {
     const x = data.tools.find((y) => y.name === $('#q-tool', root).value), i = $('#q-plan', root).value, plan = i === '' ? null : x.plans[+i];
     const r = { tool: x.name, purpose: $('#q-use', root).value, kind: plan ? '订阅' : 'API', usd: plan?.[1] ?? 0, tokens: +$('#q-size', root).value };
-    if (ledger.isSample) rows = []; // 第一次添加，先放下示例
+    if (ledger.isSample) rows = []; // 第一次添加，先清掉假想的账本
     push(r); toast(tr('已加入账本')); scrollTo({ top: 0, behavior: 'smooth' });
   };
 

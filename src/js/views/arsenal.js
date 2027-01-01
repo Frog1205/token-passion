@@ -74,11 +74,11 @@ export default function (root) {
     $('#arms', root).innerHTML = rankArms(list).map((a, i, l) => `<div class="arm"><div><span class="t">${tr('{0}，占 {1}', tr(a.title), pct(a.share))}</span><h3>${esc(tr(a.name))}</h3></div>${beam(a.share / l.reduce((m, x) => Math.max(m, x.share), 0.01), i + 1)}
       <select data-u="${esc(a.name)}" id="u${i}" aria-label="${esc(tr('{0} 用得多不多', tr(a.name)))}">${use.some(([v]) => v === a.tokens) ? '' : `<option selected value="${a.tokens}">${tr('账本：{0}', fmt(a.tokens))}</option>`}${use.map(([v, n]) => `<option value="${v}" ${v === a.tokens ? 'selected' : ''}>${tr(n)}</option>`).join('')}</select>
       <button type="button" class="del" data-x="${esc(a.name)}" aria-label="${esc(tr('收起 {0}', tr(a.name)))}">${tr('收起')}</button></div>`).join('') || `<p class="empty">${tr('还没选')}</p>`;
-    $('#arms-note', root).textContent = arms.mine ? tr('每月 token') : tr('示例数据');
+    $('#arms-note', root).textContent = arms.mine ? tr('每月 token') : tr('假想的重度玩家');
   }
   const arm = (next) => { list = next; arms.save(list); rack(); };
   const toggle = (n) => {
-    if (!arms.mine) return arm([{ name: n, tokens: 2.5e8 }]); // 第一次挑，先放下示例
+    if (!arms.mine) return arm([{ name: n, tokens: 2.5e8 }]); // 第一次挑，先清掉假想的
     if (list.some((a) => a.name === n)) return arm(list.filter((a) => a.name !== n));
     if (list.length >= 12) return toast(tr('最多 12 件'));
     arm([...list, { name: n, tokens: 2.5e8 }]);
