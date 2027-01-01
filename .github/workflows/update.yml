@@ -24,6 +24,7 @@ jobs:
       - run: npm run check
       - run: npm test
       - name: Commit and deploy
+        if: github.ref == 'refs/heads/main'
         run: |
           if git diff --quiet -- data; then echo "nothing to commit"; exit 0; fi
           git config user.name 'github-actions[bot]'
