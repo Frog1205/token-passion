@@ -63,8 +63,10 @@ jobs:
         continue-on-error: true
         run: |
           mkdir -p "$RUNNER_TEMP/tools" "$RUNNER_TEMP/out" && cd "$RUNNER_TEMP/tools" && npm init -y >/dev/null && npm i --ignore-scripts $TOOLS && npx playwright install --with-deps chromium
-          cd "$GITHUB_WORKSPACE" && node scripts/rsi/loop.mjs apply "$RUNNER_TEMP/rsi/proposal.json"
-          npm run check && npm test && RSI_MODULES="$RUNNER_TEMP/tools/x.js" node scripts/rsi/measure.mjs "$RUNNER_TEMP/out/after.json"
+          cd "$GITHUB_WORKSPACE"; export RSI_MODULES="$RUNNER_TEMP/tools/x.js"
+          node scripts/rsi/measure.mjs "$RUNNER_TEMP/out/before.json" # 改之前在同一台机器上重新量，速度才可比
+          node scripts/rsi/loop.mjs apply "$RUNNER_TEMP/rsi/proposal.json"
+          npm run check && npm test && node scripts/rsi/measure.mjs "$RUNNER_TEMP/out/after.json"
       - uses: actions/upload-artifact@v7
         with: { name: result, path: '${{ runner.temp }}/out', if-no-files-found: ignore }
   land: # 能写仓库：不运行改过的代码，只比较结果

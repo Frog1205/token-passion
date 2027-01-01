@@ -52,12 +52,22 @@ npm run update -- --dry
 
 Every Wednesday and Saturday the site checks itself (`.github/workflows/rsi.yml`):
 
-1. Measure problems: accessibility, contrast, small tap targets, overflow, errors.
+1. Measure problems: load speed, accessibility, contrast, small tap targets, overflow, errors.
 2. Ask a model for one change and test it in isolation.
 3. Keep it only if the score improves. Every result goes to `rsi/log.json`.
 4. Every four rounds it rewrites its own playbook, `rsi/playbook.md`, from that record. A worse version is rolled back.
 
 It cannot touch the tests, guardrails, measurements, data or workflows.
+
+Load speed is measured on a simulated slow phone (1.6 Mbps, 150 ms latency), median of three runs:
+
+| | Pass |
+|---|---|
+| Main content appears | within 2.5 s |
+| Layout shift while loading | 0.1 or less |
+| First-visit download | within 600 KB |
+
+The first two are the "good" thresholds from [web.dev](https://web.dev/articles/vitals). Small fluctuations do not count as progress, and dropping the display font or emptying the page to gain speed is an automatic loss.
 
 **Turn on:** add `RSI_API_KEY` under [Settings → Secrets and variables → Actions](https://github.com/Frog1205/token-passion/settings/secrets/actions). MiniMax is the default. For another OpenAI-compatible model, set the variables `RSI_BASE_URL` and `RSI_MODEL`. **Turn off:** delete the key.
 

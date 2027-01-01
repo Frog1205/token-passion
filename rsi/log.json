@@ -37,6 +37,18 @@
       "before": 4,
       "after": 4,
       "book": 1
+    },
+    {
+      "n": 4,
+      "date": "2027-01-01",
+      "kind": "site",
+      "target": "slow-shift",
+      "title": "页面内容就绪前不显示页脚",
+      "verdict": "win",
+      "why": "问题分 15 → 0",
+      "before": 15,
+      "after": 0,
+      "book": 1
     }
   ]
 }

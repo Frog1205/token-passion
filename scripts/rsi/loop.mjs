@@ -38,11 +38,29 @@ export function guard(p, files, book) {
   return size > 12000 ? '改动太大' : null;
 }
 
+// ---- 打开速度的及格线。前两条是 web.dev 的「良好」标准，第三条是我们自己的预算 ----
+// step：每超出多少记一处问题；same：变化小于这个数算波动，不算进步也不算退步；worse：变差超过这个数就判输
+export const limits = {
+  lcp: { max: 2500, step: 500, same: (x) => Math.max(250, x * 0.15), worse: (x) => Math.max(400, x * 0.25), impact: 'serious', name: '主要内容出现时间（毫秒）' },
+  cls: { max: 0.1, step: 0.1, same: () => 0.02, worse: () => 0.05, impact: 'serious', name: '画面跳动' },
+  kb: { max: 600, step: 50, same: (x) => x * 0.02, worse: (x) => x * 0.05, impact: 'moderate', name: '下载量（KB）' },
+};
+const points = { critical: 5, serious: 3, moderate: 2, minor: 1 };
+export const over = (k, v) => Math.max(0, Math.ceil((v - limits[k].max) / limits[k].step - 1e-9));
+
 // ---- 裁决 ----
 export function decide(a, b, kind) {
   if (b.broken.length) return { verdict: 'lose', why: `出现硬伤：${b.broken[0]}` };
-  for (const [k, x] of Object.entries(a.size)) { const y = b.size[k] ?? { text: 0, controls: 0, canvas: 0 }; for (const m of ['text', 'controls', 'canvas']) if (y[m] < x[m] * 0.97) return { verdict: 'lose', why: `${k} 的内容变少了（${m} ${x[m]} → ${y[m]}）` }; }
+  for (const [k, x] of Object.entries(a.size)) { const y = b.size[k] ?? { text: 0, controls: 0, canvas: 0 }; for (const m of ['text', 'controls', 'canvas', 'serif']) if (y[m] < x[m] * 0.97) return { verdict: 'lose', why: `${k} 的内容变少了（${m} ${x[m]} → ${y[m]}）` }; }
   for (const [k, x] of Object.entries(a.size)) { const h = b.size[k].height / x.height; if (h < 0.92 || h > 1.08) return { verdict: 'lose', why: `${k} 的版面变化太大（高度 ${x.height} → ${b.size[k].height}）` }; }
+  for (const [k, x] of Object.entries(a.size)) if (b.size[k].ink < x.ink * 0.8) return { verdict: 'lose', why: `${k} 的画面变空了` };
+  let after = b.score; // 速度的变化落在波动范围内，就当没变
+  for (const [at, x] of Object.entries(a.speed ?? {})) for (const [k, l] of Object.entries(limits)) {
+    const y = b.speed?.[at]?.[k]; if (y === undefined) return { verdict: 'lose', why: `没量到 ${at} 的速度` };
+    if (y - x[k] > l.worse(x[k])) return { verdict: 'lose', why: `${at} 变慢了：${l.name} ${x[k]} → ${y}` };
+    if (Math.abs(y - x[k]) <= l.same(x[k])) after += (over(k, x[k]) - over(k, y)) * points[l.impact];
+  }
+  b = { ...b, score: after };
   if (b.score > a.score) return { verdict: 'lose', why: `问题变多：${a.score} → ${b.score}` };
   if (kind === 'wish') return { verdict: 'human', why: '许愿的效果没法自动打分，由你决定' };
   return b.score < a.score ? { verdict: 'win', why: `问题分 ${a.score} → ${b.score}` } : { verdict: 'lose', why: '没有可以量出来的改进' };
@@ -105,7 +123,7 @@ function apply(file) {
 
 function note(file, verdictFile) {
   const p = json(file), v = json(verdictFile), log = json(at(LOG)), n = (log.rounds.at(-1)?.n ?? 0) + 1;
-  log.rounds.push({ n, date: new Date().toISOString().slice(0, 10), kind: p.revert !== undefined ? 'revert' : p.kind, ...(p.target && { target: p.target }), title: p.title, verdict: v.verdict, why: v.why, before: p.before, ...(v.after !== undefined && { after: v.after }), book: log.book });
+  log.rounds.push({ n, date: new Date().toISOString().slice(0, 10), kind: p.revert !== undefined ? 'revert' : p.kind, ...(p.target && { target: p.target }), title: p.title, verdict: v.verdict, why: v.why, before: v.before ?? p.before, ...(v.after !== undefined && { after: v.after }), book: log.book });
   if (p.kind === 'self' && v.verdict === 'win') {
     if (p.revert !== undefined) { log.book = p.revert; delete log.parent; }
     else { log.parent = log.book; log.book = (log.latest ?? log.book) + 1; log.latest = log.book; mkdirSync(at('rsi/playbooks'), { recursive: true }); writeFileSync(at(`rsi/playbooks/v${log.book}.md`), read(BOOK)); }
@@ -119,6 +137,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (cmd === 'propose') await propose(a, b);
   else if (cmd === 'apply') apply(a);
   else if (cmd === 'record') note(a, b);
-  else if (cmd === 'decide') { const p = json(a), v = p.failed ? { verdict: 'lose', why: p.failed } : p.kind === 'self' ? { verdict: 'win', why: '手册已更新，成败看后面几轮的战绩' } : !existsSync(c) ? { verdict: 'lose', why: '测试或构建没通过' } : { ...decide(json(b), json(c), p.kind), after: json(c).score }; writeFileSync(d, JSON.stringify(v)); console.log(v.verdict, v.why); }
+  else if (cmd === 'decide') { const p = json(a), v = p.failed ? { verdict: 'lose', why: p.failed } : p.kind === 'self' ? { verdict: 'win', why: '手册已更新，成败看后面几轮的战绩' } : !existsSync(c) ? { verdict: 'lose', why: '测试或构建没通过' } : { ...decide(json(b), json(c), p.kind), before: json(b).score, after: json(c).score }; writeFileSync(d, JSON.stringify(v)); console.log(v.verdict, v.why); }
   else { console.error('propose | apply | decide | record'); process.exit(1); }
 }

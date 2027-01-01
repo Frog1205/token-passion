@@ -29,5 +29,6 @@
 `.github/workflows/rsi.yml` 分三段：think（有模型密钥，只读）、verify（运行改动，没有密钥）、land（能写仓库，不运行改动）。逻辑在 `scripts/rsi/loop.mjs`，体检在 `scripts/rsi/measure.mjs`。
 - 别把这三段合并，也别把 `test/`、`scripts/`、`rsi/`、`.github/` 加进可改范围：那样它就能给自己放水。
 - 它只会改进量得出来的东西。想让它改进别的方面，先在 `measure.mjs` 里加一把尺子。
+- 速度的及格线和波动范围在 `loop.mjs` 的 `limits`。前后两次必须在同一台机器上量，所以 verify 会先量一遍改之前的。
 - 许愿只认站主本人开的、贴了 `rsi` 标签的 Issue。
 - 页面上不出现「示例」「例如」这类模板字样。没有真实数据时说清是假想的。

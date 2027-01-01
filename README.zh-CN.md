@@ -56,12 +56,22 @@ npm run update -- --dry
 
 每周三、周六，网站给自己体检一次（`.github/workflows/rsi.yml`）：
 
-1. 量出问题：无障碍、对比度、手机上太小的按钮、溢出、报错。
+1. 量出问题：打开速度、无障碍、对比度、手机上太小的按钮、溢出、报错。
 2. 让模型提一个改动，在隔离环境里测试。
 3. 分数变好才上线，否则放弃。成败都记在 `rsi/log.json`。
 4. 每四轮，它按战绩重写自己的工作手册 `rsi/playbook.md`。新版不如旧版就退回。
 
 它改不了测试、护栏、体检标准、数据和工作流。
+
+打开速度按慢速手机量（1.6 Mbps、150 毫秒延迟），取三次的中位数：
+
+| | 及格线 |
+|---|---|
+| 主要内容出现 | 2.5 秒内 |
+| 加载时画面跳动 | 不超过 0.1 |
+| 第一次打开的下载量 | 600 KB 内 |
+
+前两条是 [web.dev](https://web.dev/articles/vitals) 的「良好」标准。小波动不算进步；撤掉字体或让画面变空来换速度，直接判输。
 
 **启用**：在 [Settings → Secrets and variables → Actions](https://github.com/Frog1205/token-passion/settings/secrets/actions) 加一个 `RSI_API_KEY`，默认用 MiniMax。换别家兼容 OpenAI 接口的模型，在 Variables 里设 `RSI_BASE_URL` 和 `RSI_MODEL`。**停用**：删掉密钥。
 
