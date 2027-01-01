@@ -176,3 +176,5 @@ html:not([lang^=zh]) .doors h2{font-size:clamp(28px,4.4vw,62px)}html:not([lang^=
 @media(max-width:560px){main.v-rates .row.big{grid-template-columns:1fr auto}}
 @media(max-width:800px){.swap{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.swap>:first-child{grid-column:1/-1}}
 @media(max-width:600px){.swap{grid-template-columns:minmax(0,1fr)}#r-flip{justify-self:center;transform:rotate(90deg)}.stack thead{display:none}.stack tr{display:block;padding:14px 0;border-top:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:20px;border:0;padding:4px 0;text-align:end}.stack td::before{content:attr(data-l);color:var(--soft);font-size:14px;flex:none;text-align:start}.stack td:first-child::before{content:none}.stack td:empty{display:none}}
+main.v-studio .row.big{grid-template-columns:13em minmax(0,1fr) 8em;min-height:70px}main.v-studio .row.big em small{display:block;font:400 13px/1.4 system-ui,sans-serif;color:var(--soft)}.seg button:disabled{opacity:.35;cursor:not-allowed}
+@media(max-width:560px){main.v-studio .row.big{grid-template-columns:1fr auto}}

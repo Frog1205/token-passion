@@ -17,8 +17,6 @@
     ]
   ],
   "fps": 24,
-  "priceSrc": "https://docs.byteplus.com/en/docs/modelark/model-pricing",
-  "priceName": "BytePlus",
   "facts": [
     {
       "big": "24.3 万",
@@ -56,20 +54,165 @@
     }
   ],
   "models": [
-    [
-      "Seedance 2.0",
-      7,
-      7.7
-    ],
-    [
-      "Seedance 2.5",
-      10.7,
-      11.7
-    ],
-    [
-      "Seedance 2.6",
-      11.7,
-      12.8
-    ]
+    {
+      "id": "seedance-2-0",
+      "name": "Seedance 2.0",
+      "maker": "ByteDance",
+      "src": "https://docs.byteplus.com/en/docs/modelark/model-pricing",
+      "by": "token",
+      "price": {
+        "480p": 7,
+        "720p": 7,
+        "1080p": 7.7
+      }
+    },
+    {
+      "id": "seedance-2-5",
+      "name": "Seedance 2.5",
+      "maker": "ByteDance",
+      "src": "https://docs.byteplus.com/en/docs/modelark/model-pricing",
+      "by": "token",
+      "price": {
+        "480p": 10.7,
+        "720p": 10.7,
+        "1080p": 11.7
+      }
+    },
+    {
+      "id": "seedance-2-6",
+      "name": "Seedance 2.6",
+      "maker": "ByteDance",
+      "src": "https://docs.byteplus.com/en/docs/modelark/model-pricing",
+      "by": "token",
+      "price": {
+        "480p": 11.7,
+        "720p": 11.7,
+        "1080p": 12.8
+      }
+    },
+    {
+      "id": "kling-4-5-preview",
+      "name": "Kling 4.5 Preview",
+      "maker": "Kling",
+      "src": "https://kling.ai/document-api/pricing/base/video",
+      "by": "sec",
+      "price": {
+        "480p": 0.066,
+        "1080p": 0.246
+      },
+      "rule": "没有 720p 档"
+    },
+    {
+      "id": "kling-4-0",
+      "name": "Kling 4.0",
+      "maker": "Kling",
+      "src": "https://kling.ai/document-api/pricing/base/video",
+      "by": "sec",
+      "price": {
+        "720p": 0.157,
+        "1080p": 0.235
+      },
+      "rule": "带参考视频时，按输入和输出时长一起计费"
+    },
+    {
+      "id": "kling-4-0-flash",
+      "name": "Kling 4.0 Flash",
+      "maker": "Kling",
+      "src": "https://kling.ai/document-api/pricing/base/video",
+      "by": "sec",
+      "price": {
+        "720p": 0.094
+      },
+      "rule": "只有 720p"
+    },
+    {
+      "id": "kling-3-0",
+      "name": "Kling 3.0",
+      "maker": "Kling",
+      "src": "https://kling.ai/document-api/pricing/base/video",
+      "by": "sec",
+      "price": {
+        "720p": 0.126,
+        "1080p": 0.168
+      },
+      "rule": "含原生音频，不含时便宜三分之一"
+    },
+    {
+      "id": "gemini-omni-1-2-flash",
+      "name": "Gemini Omni 1.2 Flash",
+      "maker": "Google",
+      "src": "https://aistudio.google.com/docs/pricing",
+      "by": "token",
+      "perSec": {
+        "720p": 5792,
+        "1080p": 8688
+      },
+      "price": {
+        "720p": 12,
+        "1080p": 12
+      },
+      "rule": "1080p 为放大输出，没有 480p"
+    },
+    {
+      "id": "happywan-prime",
+      "name": "HappyWan Prime",
+      "maker": "Alibaba",
+      "src": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+      "by": "sec",
+      "price": {
+        "480p": 0.068,
+        "720p": 0.14,
+        "1080p": 0.28
+      }
+    },
+    {
+      "id": "happywan",
+      "name": "HappyWan",
+      "maker": "Alibaba",
+      "src": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+      "by": "sec",
+      "price": {
+        "480p": 0.05,
+        "720p": 0.1,
+        "1080p": 0.2
+      }
+    },
+    {
+      "id": "minimax-h3",
+      "name": "MiniMax H3",
+      "maker": "MiniMax",
+      "src": "https://platform.minimax.io/docs/pricing/overview",
+      "by": "sec",
+      "price": {
+        "720p": 0.08,
+        "1080p": 0.13
+      },
+      "rule": "官方档位是 768P 和 2K"
+    },
+    {
+      "id": "minimax-h3-lite",
+      "name": "MiniMax H3 Lite",
+      "maker": "MiniMax",
+      "src": "https://platform.minimax.io/docs/pricing/overview",
+      "by": "sec",
+      "price": {
+        "480p": 0.025,
+        "720p": 0.04
+      },
+      "rule": "官方档位是 480P 和 768P"
+    },
+    {
+      "id": "grok-imagine-video-1-5",
+      "name": "Grok Imagine Video 1.5",
+      "maker": "xAI",
+      "src": "https://docs.grok.com/developers/models",
+      "by": "sec",
+      "price": {
+        "480p": 0.08,
+        "720p": 0.08,
+        "1080p": 0.08
+      },
+      "rule": "官方只给一个价，没有分清晰度"
+    }
   ]
 }

@@ -45,7 +45,7 @@ export const schemas = {
     const part = opt(shape({ title: opt(text(50)), claim: opt(text(400)), evidence: opt(list(0, 8, shape({ text: text(400) }))) }));
     return shape({
       id, title: text(50), claim: text(400), en: part, zh: part,
-      params: shape({ budget: num(0, 1000), price: num(0.05, 20), cut: num(0, 95), local: num(0, 95), tasks: num(1, 50), per: num(0.1, 50) }),
+      params: shape({ budget: num(0, 1000), price: num(0.05, 20), cut: num(0, 95), tasks: num(1, 50), per: num(0.1, 50) }),
       evidence: list(0, 8, shape({ side: oneOf('支持', '反对'), text: text(400), src: https })),
     })(v);
   },

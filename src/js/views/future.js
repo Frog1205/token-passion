@@ -7,7 +7,7 @@ import { roll } from '../fx/motion.js';
 
 const dials = [
   ['budget', '每月预算', 0, 1000, 10, (v) => money0(v)], ['price', '综合单价', 0.05, 10, 0.05, (v) => tr('{0} / 百万', money(v))],
-  ['cut', '降价幅度', 0, 95, 5, (v) => v + '%'], ['local', '本地占比', 0, 95, 5, (v) => v + '%'],
+  ['cut', '降价幅度', 0, 95, 5, (v) => v + '%'],
   ['tasks', '每天几件活', 1, 50, 1, (v) => tr('{0} 件', v)], ['per', '每件活用量', 0.1, 50, 0.1, (v) => fmt(v * 1e6)],
 ];
 
@@ -15,7 +15,7 @@ export default function (root) {
   let pick = null;
   try { pick = sessionStorage.getItem('tp.scene'); sessionStorage.removeItem('tp.scene'); } catch { /* 忽略 */ }
   const S = data.scenarios.map(loc), find = (id) => S.find((x) => x.id === id);
-  let st = store.get('future.v2', null);
+  let st = store.get('future.v3', null);
   if (pick && find(pick)) st = { id: pick, p: { ...find(pick).params } };
   if (!st || !find(st.id)) st = { id: S[0].id, p: { ...S[0].params } };
   const votes = S.map((s) => data.members.filter((m) => m.bet === s.id).length), total = votes.reduce((a, b) => a + b, 0);
@@ -30,7 +30,7 @@ export default function (root) {
     <div class="seg" style="margin-top:26px" role="group" aria-label="${tr('选择场景')}">${S.map((s) => `<button type="button" data-s="${esc(s.id)}">${esc(s.title)}</button>`).join('')}</div>
     <div class="duel"><div id="duel"><div class="lay a"><span>${tr('每月买得起')}</span><em></em>${beam(0.5, 41, 'solid')}</div><div class="lay b"><span>${tr('每月用得完')}</span><em></em>${beam(0.5, 42, 'solid')}</div></div><div id="verdict" aria-live="polite"></div></div></section>
   <section class="band cols"><div><h2>${tr('你的 2027')}</h2><div class="form dials">${dials.map(([k, n, a, b, step]) => `<label for="d-${k}">${tr(n)}<output id="o-${k}"></output><input type="range" id="d-${k}" data-k="${k}" min="${a}" max="${b}" step="${step}"></label>`).join('')}</div>
-      <p class="note">${tr('数值为假设，未计本地显卡和电费。')}</p></div>
+      <p class="note">${tr('数值为假设。')}</p></div>
     <div id="talk"></div></section>
   <section class="band tint"><h2 class="up">${tr('你押哪一个')}</h2>${total ? `<div class="parts">${S.map((x, i) => `<div class="row"><span>${esc(x.title)}</span>${beam(votes[i] / Math.max(...votes), i + 30)}<em>${tr('{0} 人', votes[i])}</em></div>`).join('')}</div>` : `<p class="lead">${tr('还没有人下注')}</p>`}
     <div class="acts"><a class="btn" href="#level">${tr('去下注')}</a></div></section>`;
@@ -44,7 +44,7 @@ export default function (root) {
     $$('#duel em', root).forEach((e, i) => roll(e, [r.afford, r.need][i], fmt, 600));
     const x = r.ratio, big = !isFinite(x) ? [tr('没有预算'), ''] : x > 1.1 ? [tr('钱先不够'), tr('需要 {0} 倍预算', x.toFixed(1))] : x > 0.7 ? [tr('刚刚好'), tr('用掉额度的 {0}%', Math.round(x * 100))] : [tr('活先不够'), tr('只用掉额度的 {0}%', Math.round(x * 100))];
     $('#verdict', root).innerHTML = `<b>${big[0]}</b><p>${big[1]}</p>`;
-    store.set('future.v2', st);
+    store.set('future.v3', st);
   }
   function talk() {
     const s = find(st.id);

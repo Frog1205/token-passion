@@ -5,7 +5,7 @@ import { cacheRate } from './calc.js';
 import { loc, onLang } from './i18n.js';
 
 export const purposes = ['写功能', '修 bug', '重构', '测试和审查', '读代码和调研', '自动化任务', '办公和写作', '短剧和短片', '剪辑和素材', '返工'];
-export const kinds = ['订阅', 'API', '免费额度', '本地模型'];
+export const kinds = ['订阅', 'API', '免费额度'];
 
 const sample = [
   ['Claude Code', '写功能', '订阅', 75, 3.6e8], ['Claude Code', '返工', '订阅', 25, 1.2e8],

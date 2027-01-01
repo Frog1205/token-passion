@@ -1,12 +1,11 @@
 {
   "id": "s3",
   "title": "开放模型接走大头",
-  "claim": "日常任务交给开放权重模型或本地模型，闭源旗舰只做难的。",
+  "claim": "日常任务交给开放权重模型，闭源旗舰只做难的。",
   "params": {
     "budget": 100,
     "price": 1,
-    "cut": 20,
-    "local": 60,
+    "cut": 65,
     "tasks": 6,
     "per": 2
   },
@@ -24,7 +23,7 @@
   ],
   "en": {
     "title": "Open models take the bulk",
-    "claim": "Open-weight and local models do the daily work. Closed flagships take the hard parts.",
+    "claim": "Open-weight models do the daily work. Closed flagships take the hard parts.",
     "evidence": [
       {
         "text": "Open-weight models take 78% of tokens on OpenRouter, up from 31% a year earlier."

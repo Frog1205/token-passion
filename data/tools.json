@@ -259,6 +259,11 @@
     ]
   },
   {
+    "name": "HappyWan",
+    "kind": "video",
+    "plans": []
+  },
+  {
     "name": "即梦",
     "kind": "video",
     "plans": []
@@ -410,11 +415,6 @@
   },
   {
     "name": "DeepSeek API",
-    "kind": "chat",
-    "plans": []
-  },
-  {
-    "name": "本地模型",
     "kind": "chat",
     "plans": []
   }

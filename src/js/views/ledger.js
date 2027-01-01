@@ -89,14 +89,14 @@ export default function (root) {
   $$('[data-val]', root).forEach((b) => { b.onclick = () => { view.val = b.dataset.val; store.set('ledgerView', view); out(); }; });
 
   // 选工具 → 列出它的套餐
-  const plans = () => { const x = data.tools.find((y) => y.name === $('#q-tool', root).value); $('#q-plan', root).innerHTML = [...x.plans.map(([n, v], i) => `<option value="${i}">${esc(tr(n))}${comma()}${money(v)}</option>`), `<option value="">${x.name === '本地模型' ? tr('免费') : tr('按 API 计费')}</option>`].join('');
+  const plans = () => { const x = data.tools.find((y) => y.name === $('#q-tool', root).value); $('#q-plan', root).innerHTML = [...x.plans.map(([n, v], i) => `<option value="${i}">${esc(tr(n))}${comma()}${money(v)}</option>`), `<option value="">${tr('按 API 计费')}</option>`].join('');
     const vid = x.kind === 'video';
     $('#q-size', root).innerHTML = (vid ? reels : sizes).map(([n, v], i) => `<option value="${v}" ${i === 1 ? 'selected' : ''}>${tr('{0}，约 {1}', tr(n), fmt(v))}</option>`).join('');
     $('#q-use', root).value = vid ? '短剧和短片' : x.kind === 'office' ? '办公和写作' : '写功能'; };
   $('#q-tool', root).onchange = plans; plans();
   $('#q-add', root).onclick = () => {
     const x = data.tools.find((y) => y.name === $('#q-tool', root).value), i = $('#q-plan', root).value, plan = i === '' ? null : x.plans[+i];
-    const r = { tool: x.name, purpose: $('#q-use', root).value, kind: plan ? '订阅' : x.name === '本地模型' ? '本地模型' : 'API', usd: plan?.[1] ?? 0, tokens: +$('#q-size', root).value };
+    const r = { tool: x.name, purpose: $('#q-use', root).value, kind: plan ? '订阅' : 'API', usd: plan?.[1] ?? 0, tokens: +$('#q-size', root).value };
     if (ledger.isSample) rows = []; // 第一次添加，先放下示例
     push(r); toast(tr('已加入账本')); scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -144,8 +144,6 @@ function tips(rows, t, p, ps) {
   if (redo > 0.05) o.push(tr('{0}占 {1}，看{2}', B(tr('返工')), pct(redo), book('先图纸后点火诀')));
   const paid = rows.filter((r) => r.usd > 0 && r.tokens > 0).map((r) => ({ ...r, u: r.usd / (r.tokens / 1e6) })).sort((a, b) => b.u - a.u);
   if (paid.length > 1 && paid[0].u > paid.at(-1).u * 1.5) o.push(tr('{0}单价最高，{1} / 百万 token，是最低的 {2} 倍', B(tr(paid[0].tool)), money(paid[0].u), (paid[0].u / paid.at(-1).u).toFixed(1)));
-  const local = share((r) => r.kind === '本地模型');
-  o.push(local ? tr('{0}占 {1}', B(tr('本地模型')), pct(local)) : tr('{0}还没用上', B(tr('本地模型'))));
   if (ps && t.cache !== null) o.push(t.cache < 0.6 ? tr('{0}{1}，看{2}', B(tr('缓存命中')), pct(t.cache), book('前缀别动诀')) : tr('{0}{1}', B(tr('缓存命中')), pct(t.cache)));
   return o;
 }

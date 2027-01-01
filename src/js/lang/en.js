@@ -26,7 +26,7 @@ export default {
   '撤销': 'Undo', '已删除一笔': 'Row deleted', '账本已清空': 'Ledger cleared', '已换回示例': 'Sample loaded', '已加入账本': 'Added to ledger', '命令已复制': 'Command copied',
   '已导入 {0} 到 {1}，共 {2} 个模型': 'Imported {0} to {1}, {2} models', '先把命令的输出贴进来。': 'Paste the command output first.', '未命名': 'Unnamed', '其余': 'Other', '未标明模型': 'Unknown model',
   '还没有 token 数据': 'No token data yet', '{0}最多，占 {1}': '{0} leads with {1}', '{0}占 {1}，看{2}': '{0} take {1}. See {2}', '先图纸后点火诀': 'Blueprint Before Fire', '前缀别动诀': 'Freeze the Prefix',
-  '{0}单价最高，{1} / 百万 token，是最低的 {2} 倍': '{0} costs most per token: {1} / M, {2}× the cheapest', '{0}占 {1}': '{0}: {1}', '{0}还没用上': '{0}: not used yet', '缓存命中': 'Cache hits', '{0}{1}': '{0}: {1}', '{0}{1}，看{2}': '{0}: {1}. See {2}',
+  '{0}单价最高，{1} / 百万 token，是最低的 {2} 倍': '{0} costs most per token: {1} / M, {2}× the cheapest', '{0}占 {1}': '{0}: {1}', '缓存命中': 'Cache hits', '{0}{1}': '{0}: {1}', '{0}{1}，看{2}': '{0}: {1}. See {2}',
   '订阅': 'Subscription', 'API': 'API', '免费额度': 'Free tier', '本地模型': 'Local models',
   '这不是完整的 JSON，请从第一个 { 复制到最后一个 }。': 'Incomplete JSON. Copy from the first { to the last }.', '没找到 daily 或 monthly 数据，请用 npx ccusage daily --json 导出。': 'No daily or monthly data found. Export with npx ccusage daily --json.', '导出里没有用量记录。': 'The export has no usage in it.',
   // level
@@ -42,7 +42,7 @@ export default {
   '步骤最多 8 行。': 'Up to 8 steps.', '每一步最多 200 个字。': 'Up to 200 characters per step.', '至少写一步。': 'Add at least one step.',
   // arsenal
   '挑你用的 AI': 'Pick the AI you use', '其他': 'Other', '其他 AI 名字': 'Another AI', '加上': 'Add', '上火墙': 'Join the wall', '{0} 人': '{0}',
-  '家传': 'Homemade', '主兵器': 'Main weapon', '副兵器': 'Sidearm', '暗器': 'Hidden blade', '{0}，占 {1}': '{0}, {1}',
+  '主兵器': 'Main weapon', '副兵器': 'Sidearm', '暗器': 'Hidden blade', '{0}，占 {1}': '{0}, {1}',
   '{0} 用得多不多': 'How much you use {0}', '账本：{0}': 'Ledger: {0}', '收起': 'Remove', '收起 {0}': 'Remove {0}', '还没选': 'Nothing picked', '每月 token': 'Tokens per month', '最多 12 件': 'Up to 12',
   '阵法': 'Formations', '一圈 = 一个智能体': '1 ring = 1 agent', '选择阵法': 'Formation', '单次用量': 'Tokens per run', '不开缓存': 'Without caching', '输入占比': 'Share that is input', '开启提示词缓存': 'Prompt caching on',
   '调阵': 'Tune it', '恢复原样': 'Reset', '算法': 'How it is calculated',
@@ -55,14 +55,11 @@ export default {
   '{0}日均 token：{1} {2}，若每 {3} 个月翻一倍，2027 年 12 月约 {4}': '{0}, daily tokens: {2} in {1}. Doubling every {3} months gives about {4} in December 2027', '2026 年 11 月': 'Nov 2026',
   '钱先不够，还是活先不够？': 'Will you run out of money, or out of work?', '选择场景': 'Scenario', '每月买得起': 'You can afford, per month', '每月用得完': 'You can use, per month',
   '没有预算': 'No budget', '钱先不够': 'Out of money', '需要 {0} 倍预算': 'Needs {0}× the budget', '刚刚好': 'Just right', '活先不够': 'Out of work', '用掉额度的 {0}%': 'Uses {0}% of it', '只用掉额度的 {0}%': 'Uses only {0}% of it',
-  '你的 2027': 'Your 2027', '每月预算': 'Monthly budget', '综合单价': 'Average price', '{0} / 百万': '{0} / M', '降价幅度': 'Price drop', '本地占比': 'Share run locally', '每天几件活': 'Tasks a day', '{0} 件': '{0}', '每件活用量': 'Tokens per task',
-  '数值为假设，未计本地显卡和电费。': 'Numbers are assumptions. Local hardware and power are not included.', '出处': 'Source', '支持': 'For', '反对': 'Against', '你押哪一个': 'Place your bet', '还没有人下注': 'No bets yet', '去下注': 'Bet',
+  '你的 2027': 'Your 2027', '每月预算': 'Monthly budget', '综合单价': 'Average price', '{0} / 百万': '{0} / M', '降价幅度': 'Price drop', '每天几件活': 'Tasks a day', '{0} 件': '{0}', '每件活用量': 'Tokens per task',
+  '出处': 'Source', '支持': 'For', '反对': 'Against', '你押哪一个': 'Place your bet', '还没有人下注': 'No bets yet', '去下注': 'Bet',
   // submit
   '提交': 'Submit', '去 GitHub 提交': 'Submit on GitHub', '复制内容': 'Copy', '已复制': 'Copied', '浏览器不让自动复制，请手动选中文字。': 'Copying is blocked. Select the text by hand.',
   // tools, prices, adoption
-  
-  
-  
   '轻度': 'Light',
   '中位数': 'Median',
   '重度': 'Heavy',
@@ -71,7 +68,6 @@ export default {
   '套餐': 'Plan',
   '每月用量': 'Monthly usage',
   '加入账本': 'Add to ledger',
-  '免费': 'Free',
   '按 API 计费': 'Pay per token',
   '套餐价格查于 2026 年 12 月，以官网为准。用量中位数来自 {0}。': 'Plan prices checked December 2026. The vendor’s page is the final word. Median usage from {0}.',
   '写功能': 'Features',
@@ -92,7 +88,6 @@ export default {
   '重度，约 10 亿': 'Heavy, ~1B',
   '并行不停，约 100 亿': 'Parallel, nonstop, ~10B',
   '花费': 'Cost',
-
   '缓存写入': 'Cache write',
   '模型单价（每百万 token）': 'Model prices (per million tokens)',
   '输入 =（轮数 × 初始上下文 + 每轮新增 × 轮数 ×（轮数 − 1）÷ 2）× 并行数。上一轮读过的部分按缓存命中价，其余按缓存写入价。未计缓存过期。': 'Input = (rounds × starting context + added per round × rounds × (rounds − 1) ÷ 2) × parallel agents. Anything read in the previous round is billed at the cache-hit price, the rest at the cache-write price. Cache expiry is not included.',
@@ -100,7 +95,6 @@ export default {
   '你的兵器': 'Your arsenal',
   '本站用户在用': 'Used by people here',
   '来源：{0}': 'Source: {0}',
-  
   '开发者调查': 'Developer survey',
   '工作中使用': 'Used at work',
   '按 token 量': 'By tokens',
@@ -143,7 +137,6 @@ export default {
   '{0} 分钟': '{0} min',
   '每条平均生成几次': 'Takes per usable clip',
   '{0} 次': '{0}',
-  '单价': 'Price',
   '一部短剧': 'Short drama',
   '一条短片': 'Short film',
   '一条广告': 'One ad',
@@ -153,8 +146,6 @@ export default {
   '每集成本': 'Per episode',
   '相当于编码用户': 'of a median coder’s use',
   '清晰度': 'Resolution',
-  'token = 宽 × 高 × 帧率 × 秒 ÷ 1024 × 生成次数': 'tokens = width × height × fps × seconds ÷ 1024 × takes',
-
   'token 不多，钱不少': 'Few tokens, big bills',
   '去哪拍': 'Where to shoot',
   '价格见官网': 'See website',
@@ -201,5 +192,17 @@ export default {
   '新加坡区价格。缓存命中按官方通则的 10% 计': 'Singapore region. Cache hits at the official general rule of 10%',
   '{0} 从各家官网核对，见{1}。': 'Checked on each vendor’s site on {0}. See {1}.',
   '各家 token 不等价，去换算': 'Tokens differ by vendor. Convert them',
-  '价格来自 {0} 官网，{1} 帧，无参考视频。其他平台按同一算法折算，实付以平台为准。不含剧本、配音和人工。': 'Prices from {0}, at {1} fps with no reference video. Other platforms are converted the same way, and what you pay is up to them. Script, voice and labour are not included.',
+  '数值为假设。': 'Numbers are assumptions.',
+  '{0} 帧，无参考视频，不含剧本、配音和人工。价格从各家官网核对。': '{0} fps, no reference video. Script, voice and labour are not included. Prices checked on each vendor’s site.',
+  '同一部片，各家要多少钱': 'The same film, priced by everyone',
+  '{0} 按秒收费，{1} 每秒 {2}。token 数为折算。': '{0} bills by the second: {2} per second at {1}. The token count is a conversion.',
+  '{0} 按 token 收费，{1} 每秒 {2} token，每百万 {3}。': '{0} bills by token: {2} tokens per second at {1}, {3} per million.',
+  '{0} 按 token 收费：宽 × 高 × 帧率 × 秒 ÷ 1024，每百万 {1}。': '{0} bills by token: width × height × fps × seconds ÷ 1024, {1} per million.',
+  '按秒收费': 'billed by second',
+  '按 {0} 比较。Runway 等按积分收费的没有列入。': 'Compared at {0}. Runway and others that bill in credits are not listed.',
+  '1080p 为放大输出，没有 480p': '1080p is upscaled and there is no 480p',
+  '官方档位是 768P 和 2K': 'Official tiers are 768P and 2K',
+  '官方档位是 480P 和 768P': 'Official tiers are 480P and 768P',
+  '官方只给一个价，没有分清晰度': 'One official price for every resolution',
+  '没有 720p 档': 'No 720p tier', '带参考视频时，按输入和输出时长一起计费': 'With a reference video, input and output seconds are both billed', '只有 720p': '720p only', '含原生音频，不含时便宜三分之一': 'With native audio. A third cheaper without',
 };

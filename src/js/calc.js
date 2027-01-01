@@ -98,10 +98,10 @@ export function agentCost(stages, tiers, cacheOn = true) {
   return { list, total: add('total'), input: add('input'), hit: add('hit'), out: add('out'), cost: add('cost') };
 }
 
-// 买得起 vs 用得完。本地部分只算边际成本为零，显卡和电费不在内。
+// 买得起 vs 用得完。
 export function futureOf(p) {
   const price = p.price * (1 - p.cut / 100);
-  const afford = (p.budget / price) * 1e6 / (1 - p.local / 100);
+  const afford = (p.budget / price) * 1e6;
   const need = p.tasks * 22 * p.per * 1e6; // 每月按 22 个工作日
   return { price, afford, need, ratio: need / afford };
 }
@@ -118,21 +118,25 @@ export function forecast(daily, doubling, people = 1.4e9, endYm = '2027-12') {
   return { pts, last, end, at, final: at(end), times: at(end) / last.v, perHead: (at(end) * 1e12) / people };
 }
 
-// 兵器名号：用得最多的是主兵器，占比不到一成的算暗器，本地跑的算家传
+// 兵器名号：用得最多的是主兵器，占比不到一成的算暗器
 export function rankArms(arms) {
   const sum = arms.reduce((a, b) => a + b.tokens, 0) || 1;
   let n = 0;
   return [...arms].sort((a, b) => b.tokens - a.tokens).map((a) => {
-    const share = a.tokens / sum, local = /本地|\blocal\b/i.test(a.name);
-    return { ...a, share, title: local ? '家传' : n++ === 0 ? '主兵器' : share < 0.1 ? '暗器' : '副兵器' };
+    const share = a.tokens / sum;
+    return { ...a, share, title: n++ === 0 ? '主兵器' : share < 0.1 ? '暗器' : '副兵器' };
   });
 }
 
-// 视频 token = 宽 × 高 × 帧率 × 秒 ÷ 1024（Seedance 的公开算法），再乘每条用掉的生成次数
+// 视频 token = 宽 × 高 × 帧率 × 秒 ÷ 1024（Seedance 的公开算法），Seedance 官方计费用的就是它
 export const videoTokens = (w, h, fps, sec) => (w * h * fps * sec) / 1024;
-export function dramaOf({ episodes, seconds, takes, price, w, h, fps }) {
-  const keep = videoTokens(w, h, fps, seconds) * episodes, total = keep * takes;
-  return { keep, total, cost: (total / 1e6) * price, perEpisode: ((total / 1e6) * price) / episodes, minutes: (episodes * seconds * takes) / 60 };
+// 各家规则不同：Seedance 按公式、Gemini 按每秒固定 token，都再乘单价；其余直接按秒收钱。
+// 按秒收钱的没有 token 数，用上面的公式折算一个，方便比较。该清晰度没有就返回 null。
+export function videoOf(m, size, { w, h, fps }, sec) {
+  const price = m.price[size];
+  if (price === undefined) return null;
+  const tokens = m.perSec ? m.perSec[size] * sec : videoTokens(w, h, fps, sec);
+  return { tokens, cost: m.by === 'sec' ? price * sec : (tokens / 1e6) * price, real: m.by === 'token' };
 }
 
 // 一份工作量：总 token 里输出占 out，其余是输入；输入里 hit 命中缓存。有缓存时没命中的按写入价。

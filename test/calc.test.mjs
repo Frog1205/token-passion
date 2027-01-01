@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { fmt, fmtEn, levelOf, heatOf, cacheRate, parseCcusage, stageCost, agentCost, futureOf, forecast, rankArms, videoTokens, dramaOf, workCost, swap } from '../src/js/calc.js';
+import { fmt, fmtEn, levelOf, heatOf, cacheRate, parseCcusage, stageCost, agentCost, futureOf, forecast, rankArms, videoTokens, videoOf, workCost, swap } from '../src/js/calc.js';
 import { load, schemas } from '../scripts/build.mjs';
 
 const { data, errors } = load();
@@ -52,7 +52,7 @@ test('「一事一炉诀」里写的数字是对的', () => {
 
 test('四个场景的结论各不相同', () => {
   const r = data.scenarios.map((s) => futureOf(s.params).ratio);
-  assert.ok(r[0] > 2); assert.ok(r[1] > 0.7 && r[1] < 1.1); assert.ok(r[2] < 1); assert.ok(r[3] < 0.5);
+  assert.ok(r[0] > 2); assert.ok(r[1] > 0.7 && r[1] < 1.1); assert.ok(r[2] < 1); assert.ok(r[3] < 0.7);
 });
 
 test('校验会拦住坏内容', () => {
@@ -86,8 +86,8 @@ test('全球外推：只有一个起点也能算，折算数对得上', () => {
 });
 
 test('兵器名号', () => {
-  const r = rankArms([{ name: '本地模型', tokens: 50 }, { name: 'A', tokens: 40 }, { name: 'B', tokens: 30 }, { name: 'C', tokens: 2 }]);
-  assert.deepEqual(r.map((x) => x.title), ['家传', '主兵器', '副兵器', '暗器']);
+  const r = rankArms([{ name: 'B', tokens: 30 }, { name: 'A', tokens: 40 }, { name: 'C', tokens: 2 }]);
+  assert.deepEqual(r.map((x) => x.title), ['主兵器', '副兵器', '暗器']);
   assert.deepEqual(rankArms([]), []);
 });
 
@@ -107,7 +107,7 @@ test('每句界面文案、每条内容都有英文', async () => {
   // 经变量传给 tr 的词
   const src = ['state', 'views/arsenal', 'views/fenjue', 'views/future', 'views/ledger', 'views/studio', 'views/rates', 'calc'].map((f) => readFileSync(`src/js/${f}.js`, 'utf8').replace(/\/\/.*$/gm, '').replace(/(【[^`]*】)/g, '')).join('\n');
   for (const m of src.matchAll(/'([^'\n`$<]*[\u4e00-\u9fff][^'\n`$<]*)'/g)) if (!/^ ?(万|亿|万亿)$|本地$/.test(m[1].trim())) need(m[1].replaceAll('\\n', '\n'));
-  data.tools.forEach((t) => { need(t.name); t.plans.forEach(([n]) => need(n)); }); Object.values(data.prices.models).forEach((m) => { need(m.name); if (m.rule) need(m.rule); }); data.adoption.forEach((a) => { need(a.name); need(a.note); need(a.tail); });
+  data.tools.forEach((t) => { need(t.name); t.plans.forEach(([n]) => need(n)); }); Object.values(data.prices.models).forEach((m) => { need(m.name); if (m.rule) need(m.rule); }); data.video.models.forEach((m) => m.rule && need(m.rule)); data.adoption.forEach((a) => { need(a.name); need(a.note); need(a.tail); });
   assert.deepEqual([...miss], []);
   for (const [k, l] of [['levels', L], ['grades', data.levels.heat.grades], ['facts', [...data.facts.daily, ...data.facts.now, ...data.facts.google]], ['fenjue', data.fenjue], ['agents', data.agents], ['scenarios', data.scenarios], ['video', data.video.facts.filter((f) => /[一-龥]/.test(f.text))]])
     l.filter((x) => x.author === undefined || x.author === 'Token Passion').forEach((x) => assert.ok(x.en, `${k} ${x.id ?? x.name ?? x.when} 缺英文`));
@@ -126,8 +126,13 @@ test('调研数据自洽', () => {
 
 test('视频 token：公式和页面上的数字一致', () => {
   assert.equal(videoTokens(1920, 1080, 24, 5), 243000); assert.equal(videoTokens(1280, 720, 24, 5), 108000);
-  const d = dramaOf({ episodes: 60, seconds: 90, takes: 3, price: 7, w: 1280, h: 720, fps: 24 });
-  assert.equal(Math.round(d.total / 1e7), 35); assert.ok(d.perEpisode > 15 && d.perEpisode < 80); // 公开估算每集 15 到 80 美元
+  const dim = { w: 1280, h: 720, fps: 24 }, by = Object.fromEntries(data.video.models.map((m) => [m.id, m])), at = (id, size, sec) => videoOf(by[id], size, dim, sec);
+  const d = at('seedance-2-0', '720p', 60 * 90 * 3);
+  assert.equal(Math.round(d.tokens / 1e7), 35); assert.ok(d.cost / 60 > 15 && d.cost / 60 < 80); // 公开估算每集 15 到 80 美元
+  assert.ok(Math.abs(at('gemini-omni-1-2-flash', '720p', 10).cost - 0.7) < 0.01); // 官网写 10 秒约 0.70 美元
+  assert.equal(at('gemini-omni-1-2-flash', '480p', 10), null);
+  assert.ok(Math.abs(at('happywan', '720p', 10).cost - 1) < 1e-9 && at('happywan', '720p', 10).real === false);
+  for (const m of data.video.models) { assert.match(m.src, /^https:/); assert.ok(m.by === 'token' || m.by === 'sec'); }
   assert.ok(Math.abs(videoTokens(1280, 720, 24, 60) / 1.3e6 - 1) < 0.01); // 账本里「720p 每分钟约 130 万」
   const q = videoTokens(1920, 1080, 24, 1) / videoTokens(854, 480, 24, 1); assert.ok(q > 4.9 && q < 5.2); // 焚诀里「五分之一」
   assert.ok(Math.abs((243000 / 1e6) * 7.7 - 1.87) < 0.01);

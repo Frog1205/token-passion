@@ -12,7 +12,7 @@ const texts = [['zh', '中文'], ['en', '英文'], ['code', '代码']];
 const rate = (v) => `${isZh() ? '¥' : '$'}${+toCash(v).toPrecision(3)}`;
 
 export default function (root) {
-  const P = data.prices, ids = Object.keys(P.models).filter((k) => k !== 'local'), M = P.models;
+  const P = data.prices, ids = Object.keys(P.models), M = P.models;
   const s = { from: 'claude-opus-5-6', to: 'deepseek-v4-1-flash', n: Math.min(1e12, totals().tokens || 1e8), ...jobs[0][1], text: 'code', off: false, ...store.get('rates', {}) };
   if (!M[s.from]) s.from = ids[0]; if (!M[s.to]) s.to = ids[1];
   const pick = (id, v) => `<select id="${id}">${Object.entries(P.makers).map(([k, m]) => `<optgroup label="${esc(m.name)}">${ids.filter((i) => M[i].maker === k).map((i) => `<option value="${i}" ${i === v ? 'selected' : ''}>${esc(M[i].name)}</option>`).join('')}</optgroup>`).join('')}</select>`;
