@@ -91,7 +91,7 @@
       }
     },
     {
-      "id": "kling-4-5-preview",
+      "id": "kling-preview",
       "name": "Kling 4.5 Preview",
       "maker": "Kling",
       "src": "https://kling.ai/document-api/pricing/base/video",
@@ -103,7 +103,7 @@
       "rule": "没有 720p 档"
     },
     {
-      "id": "kling-4-0",
+      "id": "kling",
       "name": "Kling 4.0",
       "maker": "Kling",
       "src": "https://kling.ai/document-api/pricing/base/video",
@@ -115,7 +115,7 @@
       "rule": "带参考视频时，按输入和输出时长一起计费"
     },
     {
-      "id": "kling-4-0-flash",
+      "id": "kling-flash",
       "name": "Kling 4.0 Flash",
       "maker": "Kling",
       "src": "https://kling.ai/document-api/pricing/base/video",
@@ -138,7 +138,7 @@
       "rule": "含原生音频，不含时便宜三分之一"
     },
     {
-      "id": "gemini-omni-1-2-flash",
+      "id": "gemini-omni",
       "name": "Gemini Omni 1.2 Flash",
       "maker": "Google",
       "src": "https://aistudio.google.com/docs/pricing",
@@ -178,7 +178,7 @@
       }
     },
     {
-      "id": "minimax-h3",
+      "id": "minimax-h",
       "name": "MiniMax H3",
       "maker": "MiniMax",
       "src": "https://platform.minimax.io/docs/pricing/overview",
@@ -190,7 +190,7 @@
       "rule": "官方档位是 768P 和 2K"
     },
     {
-      "id": "minimax-h3-lite",
+      "id": "minimax-h-lite",
       "name": "MiniMax H3 Lite",
       "maker": "MiniMax",
       "src": "https://platform.minimax.io/docs/pricing/overview",
@@ -202,7 +202,7 @@
       "rule": "官方档位是 480P 和 768P"
     },
     {
-      "id": "grok-imagine-video-1-5",
+      "id": "grok-video",
       "name": "Grok Imagine Video 1.5",
       "maker": "xAI",
       "src": "https://docs.grok.com/developers/models",

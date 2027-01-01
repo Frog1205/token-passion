@@ -10,8 +10,8 @@ An open site for people who burn AI tokens: see where yours go, how you compare,
 | Levels | Seven levels from Spark to Star, plus a heat score for how much of it was useful. The Wall of Fire lives here |
 | Burn Book | Techniques you can copy: burn less, burn better, find fuel |
 | Arsenal | Public data on which tools developers use, your own setup, and what different agent formations cost |
-| Rates | Convert tokens and prices between Claude, GPT, Gemini, DeepSeek and others |
-| Studio | How many tokens and how much money a short drama, film or ad takes |
+| Measures | Convert tokens and prices between Claude, GPT, Gemini, DeepSeek and others |
+| Dream Reel | How many tokens and how much money a short drama, film or ad takes |
 | 2027 Forecast | Set a doubling time and project to year end. Weigh five questions with evidence on both sides |
 
 Ledgers stay in the visitor's own browser. There is no backend, account or tracking.
@@ -37,6 +37,18 @@ npm test
 3. Every merge to `main` is checked and deployed. The site picks up the repository address by itself.
 
 `npm run build` writes plain static files to `dist/`, so any static host works. If you host it elsewhere, set `"repo": "owner/name"` in `site.config.json`.
+
+## Automatic updates
+
+Every Monday the repository checks each vendor's own site for models and prices (`.github/workflows/update.yml`). New versions and new prices go live once the tests pass. Anything doubtful is left alone and written to an [issue](https://github.com/Frog1205/token-passion/issues).
+
+To run it now, open [Actions → Update models and prices](https://github.com/Frog1205/token-passion/actions/workflows/update.yml) and press **Run workflow**. To try it locally without writing files:
+
+```bash
+npm run update -- --dry
+```
+
+Taking over this project? Start with [AGENTS.md](AGENTS.md).
 
 ## Layout
 

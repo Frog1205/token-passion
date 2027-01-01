@@ -5,11 +5,14 @@
   "type": "module",
   "description": "Token Passion 社群的开源网站：token 去哪了、等级、焚诀、智能体架构。",
   "license": "MIT",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "node scripts/serve.mjs",
     "check": "node scripts/build.mjs --check",
     "build": "node scripts/build.mjs",
-    "test": "node --test"
+    "test": "node --test",
+    "update": "node scripts/update.mjs"
   }
 }

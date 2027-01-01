@@ -13,7 +13,7 @@
       "base": 15000,
       "inc": 2000,
       "out": 1000,
-      "model": "claude-opus-5-6"
+      "model": "claude-opus"
     },
     {
       "name": "子智能体",
@@ -23,7 +23,7 @@
       "base": 10000,
       "inc": 4000,
       "out": 600,
-      "model": "claude-sonnet-5-6"
+      "model": "claude-sonnet"
     },
     {
       "name": "汇总",
@@ -33,7 +33,7 @@
       "base": 25000,
       "inc": 3000,
       "out": 3000,
-      "model": "claude-opus-5-6"
+      "model": "claude-opus"
     }
   ],
   "author": "Token Passion",

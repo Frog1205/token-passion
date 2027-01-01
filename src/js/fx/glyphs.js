@@ -74,7 +74,7 @@ const forms = {
   fenjue(i, n, t, w, h) { const c = 20, r = Math.floor(i / c), q = i % c, rows = Math.ceil(n / c), scan = (t * 0.28) % 1.3, y = (r + 0.5) / rows, d = Math.abs(y + q / c * 0.12 - scan); return [(q + 0.5) * w / c, h * y, d < 0.16 ? 0.9 : 0.05, r % 4 === 3 && q > 11 ? 0 : d < 0.16 ? 1 : 0.5, d < 0.16 ? 1.35 : 1]; },
   arsenal(i, n, t, w, h) { const k = i % 3, m = Math.floor(i / 3), a = (m / (n / 3)) * Math.PI * 2 + t * (0.55 - k * 0.16) * (k === 1 ? -1 : 1), R = h * (0.18 + k * 0.135), z = Math.sin(a); return [w / 2 + Math.cos(a) * R * 1.75, h / 2 + z * R * 0.95, 0.1 + k * 0.42, 0.45 + 0.55 * (z * 0.5 + 0.5), 0.8 + 0.4 * (z * 0.5 + 0.5)]; },
   future(i, n, t, w, h) { const u = (i % 34) / 33, curve = 0.06 + 0.9 * u ** 3.2, r = hash(i * 3.1), y = r * curve; return [u * w * 0.96 + w * 0.02, h * 0.98 - y * h * (0.95 + 0.05 * Math.sin(t * 2 + u * 7)), u * 0.9 + y * 0.2, 0.5 + 0.5 * Math.sin(t * 1.6 + r * 9) ** 2]; },
-  rates(i, n, t, w, h) { const up = i % 2, u = (hash(i) + t * (0.07 + hash(i + 4) * 0.03)) % 1, e = up ? u : 1 - u, arc = Math.sin(Math.PI * e), lane = (hash(i + 7) - 0.5) * h * 0.13; return [w * (0.1 + 0.8 * e), h / 2 + (up ? -1 : 1) * arc * h * 0.3 + lane * (0.5 + arc), e, 0.3 + 0.7 * Math.sin(Math.PI * u), 0.8 + 0.5 * arc]; },
+  rates(i, n, t, w, h) { const tilt = 0.2 * Math.sin(t * 0.8), k = i % 10, cx = w / 2, top = h * 0.2, L = w * 0.33; if (k < 2) { const u = hash(i); return [cx, top + u * h * 0.7, 0.45, 0.6, 0.7]; } if (k < 4) { const u = hash(i) * 2 - 1; return [cx + u * L * Math.cos(tilt), top + u * L * Math.sin(tilt), (u + 1) / 2, 1, 0.8]; } const sd = k < 7 ? -1 : 1, r = Math.sqrt(hash(i + 3)), a = hash(i + 6) * 3.14; return [cx + sd * L * Math.cos(tilt) + Math.cos(a) * r * w * 0.11, top + sd * L * Math.sin(tilt) + h * 0.42 - Math.sin(a) * r * h * 0.17, sd < 0 ? 0.03 : 0.95, 0.9, 1]; },
   studio(i, n, t, w, h) { const c = 20, r = Math.floor(i / c), q = i % c, rows = Math.ceil(n / c), f = Math.floor(q / 5), x = ((q + 0.5 + Math.floor(q / 5) * 0.6) / (c + 2.2) + t * 0.05) % 1, mid = Math.abs((q % 5) - 2) < 1.2 && r > 1 && r < rows - 2; return [x * w * 1.06 - w * 0.03, h * (0.1 + 0.8 * (r + 0.5) / rows), 0.05 + x * 0.9, (mid ? 1 : 0.35) * Math.min(1, Math.sin(Math.PI * x) * 4), mid ? 1.15 : 0.85]; },
   rain(i, n, t, w, h) { const x = (Math.floor(hash(i) * (w / 26)) + 0.5) * 26, u = (hash(i + 3) + t * (0.02 + hash(i + 8) * 0.045)) % 1; return [x, h * (1.05 - u * 1.1), 0, 0.5 * Math.sin(Math.PI * u), 0.6 + hash(i + 4)]; },
 };
@@ -101,6 +101,29 @@ export function ring(cv, get) {
         const a = (i / n) * 6.283 + t * (0.7 + 0.3 * hash(j)) + j, head = ((i / n + 1) % 1);
         sh.draw(c, i * 7 + j * 3, 1 - head, cx + Math.cos(a) * R, cy + Math.sin(a) * R, s * (0.6 + head * 0.6), head < 1 - fill ? 0.16 : 0.45 + head * 0.55);
       }
+    }
+  });
+}
+
+// 天平：两边的字堆代表两家的花费，贵的一边往下沉
+export function balance(cv, get) {
+  let tilt = 0, na = 0, nb = 0;
+  return stage(cv, (c, w, h, t, dt) => {
+    const { a, b, an, bn } = get(), f = still() ? 1 : Math.min(1, dt * 3.5), top = Math.max(a, b) || 1, lg = a && b ? Math.log10(b / a) : 0;
+    tilt += (Math.max(-0.3, Math.min(0.3, lg * 0.2)) - tilt) * f;
+    const MAX = 170; na += (MAX * Math.sqrt(a / top) - na) * f; nb += (MAX * Math.sqrt(b / top) - nb) * f;
+    const s = w < 420 ? 12 : 16, sh = sheet(s * 1.15, null, cv), cx = w / 2, py = h * 0.24, L = Math.min(w * 0.275, 210), sway = still() ? 0 : Math.sin(t * 1.3) * 0.012, q = tilt + sway, drop = h * 0.37;
+    for (let i = 0, n = Math.round((h * 0.66) / (s * 0.8)); i < n; i++) sh.draw(c, i * 3 + Math.floor(t * 0.5 + hash(i) * 5), 0.5, cx, py + i * s * 0.8, s * 0.95, 0.85); // 立柱
+    for (let i = -7; i <= 7; i++) sh.draw(c, i + 40, 0.5, cx + i * s * 0.75, py + h * 0.68, s, 0.9); // 底座
+    for (let i = 0, n = Math.round((L * 2) / (s * 0.72)); i <= n; i++) { const u = (i / n) * 2 - 1; sh.draw(c, i * 5 + Math.floor(t * 0.6 + hash(i) * 4), (u + 1) / 2, cx + u * L * Math.cos(q), py + u * L * Math.sin(q), s, 1); } // 横梁
+    const ink = css('--ink', cv), body = getComputedStyle(document.body).fontFamily;
+    for (const [sd, N, name] of [[-1, na, an], [1, nb, bn]]) {
+      const x = cx + sd * L * Math.cos(q), y = py + sd * L * Math.sin(q), pw = Math.min(L * 0.74, w * 0.2), base = y + drop;
+      c.strokeStyle = ink; c.globalAlpha = 0.35; c.lineWidth = 1; c.beginPath(); c.moveTo(x - pw, base); c.lineTo(x, y); c.lineTo(x + pw, base); c.stroke(); c.globalAlpha = 1;
+      for (let i = -8; i <= 8; i++) sh.draw(c, i * 2 + 31, sd < 0 ? 0 : 1, x + (i / 8) * pw, base + (1 - (i / 8) ** 2) * s * 0.7, s * 0.9, 1); // 托盘
+      let left = Math.max(1, Math.round(N)), row = 0;
+      for (let k = Math.floor((pw * 1.7) / (s * 0.82)); left > 0 && k > 0; k--, row++) for (let i = 0; i < k && left > 0; i++, left--) { const R = hash(i + row * 41 + (sd > 0 ? 700 : 0)); sh.draw(c, Math.floor(R * 300 + Math.floor(t * 0.7 + R * 6)), sd < 0 ? R * 0.22 : 0.78 + R * 0.22, x + (i - (k - 1) / 2) * s * 0.82, base - (row + 0.55) * s * 0.84 + Math.sin(t * 2 + R * 9) * 0.6, s * (0.9 + R * 0.25), 0.95); }
+      c.globalAlpha = 1; c.fillStyle = ink; c.textAlign = 'center'; c.textBaseline = 'top'; c.font = `600 ${w < 420 ? 12 : 14}px ${body}`; c.fillText(name, x, base + s * 1.7);
     }
   });
 }
@@ -140,7 +163,7 @@ export function rivers(cv, get) {
   });
 }
 
-// 片场：每条胶片是一次生成。第一条留下，其余废片边走边烧掉
+// 造梦：每条胶片是一次生成。第一条留下，其余废片边走边烧掉
 export function reel(cv, get) {
   return stage(cv, (c, w, h, t) => {
     const { takes, grid } = get(), rows = Math.min(6, Math.max(1, Math.round(takes))), rh = Math.min(h / rows, h * 0.62), fh = rh * 0.74, fw = fh * 1.5, gap = fh * 0.14, ink = css('--ink', cv), y0 = (h - rh * rows) / 2;

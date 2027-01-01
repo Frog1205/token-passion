@@ -24,7 +24,9 @@ export default function (root) {
   if (!s || !get(s.id)) s = { id: get('fanout') ? 'fanout' : all[0].id, cache: true };
   s.stages ??= structuredClone(get(s.id).stages);
   s.stages = s.stages.map((x, i) => ({ ...x, name: get(s.id).stages[i]?.name ?? x.name, does: get(s.id).stages[i]?.does ?? x.does })); // 名字跟随当前语言
-  s.models ??= structuredClone(data.prices.models);
+  // 价格表更新后，浏览器里存的旧价格和已下架的模型要换掉
+  if (s.asOf !== data.prices.asOf) { s.models = structuredClone(data.prices.models); s.asOf = data.prices.asOf; }
+  if (s.stages.some((x) => !s.models[x.model])) s.stages = structuredClone(get(s.id).stages);
   const T = s.models, board = new Map();
   data.members.forEach((m) => (m.arms || []).forEach((a) => board.set(a, (board.get(a) || 0) + 1)));
   const rank = [...board].sort((a, b) => b[1] - a[1]).slice(0, 10);
@@ -44,7 +46,7 @@ export default function (root) {
     <div id="res" class="sum">${['单次用量', '花费', '不开缓存', '输入占比'].map((n) => `<div><b></b><span>${tr(n)}</span></div>`).join('')}</div>
     <label class="check" style="margin-top:20px"><input type="checkbox" id="cache" ${s.cache ? 'checked' : ''}> ${tr('开启提示词缓存')}</label></section>
   <section class="band tint"><div class="bar-head"><h2>${tr('调阵')}</h2><button class="btn ghost" type="button" id="reset">${tr('恢复原样')}</button></div><div id="knobs"></div>
-    <details><summary>${tr('模型单价（每百万 token）')}</summary><p class="note">${tr('{0} 从各家官网核对，见{1}。', data.prices.asOf, `<a href="#rates">${tr('汇率')}</a>`)}</p><div id="prices"></div></details>
+    <details><summary>${tr('模型单价（每百万 token）')}</summary><p class="note">${tr('{0} 从各家官网核对，见{1}。', data.prices.asOf, `<a href="#rates">${tr('度量衡')}</a>`)}</p><div id="prices"></div></details>
     <details><summary>${tr('算法')}</summary><p>${tr('输入 =（轮数 × 初始上下文 + 每轮新增 × 轮数 ×（轮数 − 1）÷ 2）× 并行数。上一轮读过的部分按缓存命中价，其余按缓存写入价。未计缓存过期。')}</p></details></section>
   <section class="band cols"><div><h2 class="up">${tr('献一个阵法')}</h2></div>
     <div><form class="form two" id="f"><label>${tr('阵名')}<input id="a-name" name="name" maxlength="40" required></label><label>${tr('署名')}<input id="a-author" name="author" maxlength="30" required placeholder="${tr('昵称')}"></label>

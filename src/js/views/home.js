@@ -22,8 +22,8 @@ export default function (root) {
     ['level', tr('等级'), tr('从火星到恒星，七级')],
     ['fenjue', tr('焚诀'), tr('{0} 条，复制就能用', data.fenjue.length)],
     ['arsenal', tr('兵器谱'), tr('全世界在用什么')],
-    ['studio', tr('片场'), tr('一部短剧烧多少 token')],
-    ['rates', tr('汇率'), tr('各家 token 互相换算')],
+    ['studio', tr('造梦'), tr('一部短剧烧多少 token')],
+    ['rates', tr('度量衡'), tr('各家 token 互相换算')],
     ['future', tr('2027 预测'), tr('年底一天烧多少')],
   ];
   root.innerHTML = `

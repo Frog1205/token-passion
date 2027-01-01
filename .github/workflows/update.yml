@@ -1,0 +1,45 @@
+# 每周自动核对官网，更新模型和价格，检查通过就直接上线。拿不准的写进一条 Issue。
+# Checks vendor sites weekly, updates models and prices, and deploys if tests pass.
+name: Update models and prices
+on:
+  schedule:
+    - cron: '23 2 * * 1' # 每周一 02:23 UTC
+  workflow_dispatch:
+permissions: { contents: write, issues: write, actions: write }
+concurrency: { group: update, cancel-in-progress: false }
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TITLE: 自动更新有几处需要人看 / Auto-update needs a look
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - id: update
+        run: node scripts/update.mjs
+        env: { REPORT: '${{ runner.temp }}/report.md' }
+      - run: cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+      - run: npm run check
+      - run: npm test
+      - name: Commit and deploy
+        run: |
+          if git diff --quiet -- data; then echo "nothing to commit"; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/prices.json data/video.json
+          { echo 'Update models and prices'; echo; cat "$RUNNER_TEMP/report.md"; } > "$RUNNER_TEMP/msg"
+          git commit --cleanup=verbatim -F "$RUNNER_TEMP/msg"
+          git push origin HEAD:main
+          gh workflow run site.yml --ref main
+      - name: Tell a human
+        if: always()
+        run: |
+          n=$(gh issue list --state open --search "$TITLE in:title" --json number --jq '.[0].number // empty')
+          if [ ! -f "$RUNNER_TEMP/report.md" ] || [ "${{ job.status }}" != success ]; then
+            echo "自动更新失败，网站保持原样。/ The update failed and the site is unchanged. $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > "$RUNNER_TEMP/body.md"
+          elif [ "${{ steps.update.outputs.review }}" = 0 ]; then
+            if [ -n "$n" ]; then gh issue close "$n" --comment '都处理好了 / All clear'; fi; exit 0
+          else cp "$RUNNER_TEMP/report.md" "$RUNNER_TEMP/body.md"; fi
+          if [ -n "$n" ]; then gh issue edit "$n" --body-file "$RUNNER_TEMP/body.md"; else gh issue create --title "$TITLE" --body-file "$RUNNER_TEMP/body.md"; fi

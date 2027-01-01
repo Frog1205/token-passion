@@ -102,7 +102,7 @@ export default {
   '15,000 多名职业开发者，2026 年 5 月到 7 月。': 'Over 15,000 professional developers, May to July 2026.',
   '2026 年 10 月 4 日到 11 月 2 日，只含走 OpenRouter 的用量，不含各家订阅。': 'October 4 to November 2, 2026. OpenRouter traffic only, so vendor subscriptions are not counted.',
   // office and video
-  '片场': 'Studio',
+  '造梦': 'Dream Reel',
   '一部短剧烧多少 token': 'How many tokens does a short drama take?',
   '2027，五个问题': 'Five questions for 2027',
   '全世界在用什么': 'What the world uses',
@@ -152,7 +152,7 @@ export default {
   '月付价，查于 2026 年 12 月，以官网为准。': 'Monthly prices checked December 2026. The vendor’s page is the final word.',
   '去看看': 'View',
   // rates
-  '汇率': 'Rates',
+  '度量衡': 'Measures',
   '各家的 token 不等价': 'Not all tokens are equal',
   '各家 token 互相换算': 'Convert tokens between vendors',
   '数量（万 token）': 'Amount (10K tokens)',

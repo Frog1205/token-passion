@@ -13,7 +13,7 @@
       "base": 25000,
       "inc": 4000,
       "out": 2000,
-      "model": "gpt-6-3-astra"
+      "model": "gpt-astra"
     },
     {
       "name": "执行",
@@ -23,7 +23,7 @@
       "base": 12000,
       "inc": 3000,
       "out": 600,
-      "model": "deepseek-v4-1-flash"
+      "model": "deepseek-flash"
     },
     {
       "name": "验收",
@@ -33,7 +33,7 @@
       "base": 20000,
       "inc": 3000,
       "out": 800,
-      "model": "gpt-6-3-astra"
+      "model": "gpt-astra"
     }
   ],
   "author": "Token Passion",

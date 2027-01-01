@@ -1,4 +1,4 @@
-// 片场：短剧和视频要烧多少 token。算法在 calc.js 的 videoOf，数据在 data/video.json。
+// 造梦：短剧和视频要烧多少 token。算法在 calc.js 的 videoOf，数据在 data/video.json。
 import data from '../data.js';
 import { esc, $, $$, store, ignite, toast } from '../ui.js';
 import { ledger, levels } from '../state.js';
@@ -18,7 +18,7 @@ export default function (root) {
   const s = { ...base, ...store.get('studio.v3', {}) };
   const tools = data.tools.filter((x) => x.kind === 'video');
   root.innerHTML = `
-  <section class="band head"><h1>${ignite(tr('片场'))}</h1><p class="lead">${tr('一部短剧烧多少 token')}</p></section>
+  <section class="band head"><h1>${ignite(tr('造梦'))}</h1><p class="lead">${tr('一部短剧烧多少 token')}</p></section>
   <canvas id="reel" aria-hidden="true"></canvas>
   <section class="band" style="padding-top:36px"><div class="seg" role="group" aria-label="${tr('拍什么')}">${presets.map(([n], i) => `<button type="button" data-pre="${i}">${tr(n)}</button>`).join('')}</div>
     <div class="sum" id="out">${['token', '生成成本', '每集成本', '等级', '相当于编码用户'].map((n) => `<div><b></b><span>${tr(n)}</span></div>`).join('')}</div>

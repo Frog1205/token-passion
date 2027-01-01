@@ -37,7 +37,7 @@ test('导入 ccusage：只取最近 30 天，按模型合并', () => {
 });
 
 test('智能体用量和逐轮相加一致', () => {
-  const s = { model: 'claude-opus-5-6', parallel: 3, rounds: 7, base: 1000, inc: 200, out: 50 }, t = data.prices.models;
+  const s = { model: 'claude-opus', parallel: 3, rounds: 7, base: 1000, inc: 200, out: 50 }, t = data.prices.models;
   let input = 0, hit = 0;
   for (let r = 1; r <= 7; r++) { input += 1000 + 200 * (r - 1); if (r > 1) hit += 1000 + 200 * (r - 2); }
   const c = stageCost(s, t);
@@ -46,7 +46,7 @@ test('智能体用量和逐轮相加一致', () => {
 });
 
 test('「一事一炉诀」里写的数字是对的', () => {
-  const read = (rounds) => stageCost({ model: 'claude-opus-5-6', parallel: 1, rounds, base: 20000, inc: 3000, out: 0 }, data.prices.models).input;
+  const read = (rounds) => stageCost({ model: 'claude-opus', parallel: 1, rounds, base: 20000, inc: 3000, out: 0 }, data.prices.models).input;
   assert.equal(read(20), 970000); assert.equal(read(5) * 4, 520000);
 });
 
@@ -129,8 +129,8 @@ test('视频 token：公式和页面上的数字一致', () => {
   const dim = { w: 1280, h: 720, fps: 24 }, by = Object.fromEntries(data.video.models.map((m) => [m.id, m])), at = (id, size, sec) => videoOf(by[id], size, dim, sec);
   const d = at('seedance-2-0', '720p', 60 * 90 * 3);
   assert.equal(Math.round(d.tokens / 1e7), 35); assert.ok(d.cost / 60 > 15 && d.cost / 60 < 80); // 公开估算每集 15 到 80 美元
-  assert.ok(Math.abs(at('gemini-omni-1-2-flash', '720p', 10).cost - 0.7) < 0.01); // 官网写 10 秒约 0.70 美元
-  assert.equal(at('gemini-omni-1-2-flash', '480p', 10), null);
+  assert.ok(Math.abs(at('gemini-omni', '720p', 10).cost - 0.7) < 0.01); // 官网写 10 秒约 0.70 美元
+  assert.equal(at('gemini-omni', '480p', 10), null);
   assert.ok(Math.abs(at('happywan', '720p', 10).cost - 1) < 1e-9 && at('happywan', '720p', 10).real === false);
   for (const m of data.video.models) { assert.match(m.src, /^https:/); assert.ok(m.by === 'token' || m.by === 'sec'); }
   assert.ok(Math.abs(videoTokens(1280, 720, 24, 60) / 1.3e6 - 1) < 0.01); // 账本里「720p 每分钟约 130 万」
@@ -139,12 +139,12 @@ test('视频 token：公式和页面上的数字一致', () => {
   for (const k of ['code', 'office', 'video']) assert.ok(data.adoption.some((a) => a.group === k) && data.tools.some((t) => t.kind === k));
 });
 
-test('汇率：换算可逆，成本和手算一致', () => {
-  const M = data.prices.models, o = M['claude-opus-5-6'], d = M['deepseek-v4-1-flash'];
+test('度量衡：换算可逆，成本和手算一致', () => {
+  const M = data.prices.models, o = M['claude-opus'], d = M['deepseek-flash'];
   assert.ok(Math.abs(workCost(o, 1e6, { hit: 0.5, out: 0.1 }) - (0.45 * 0.2 + 0.45 * 5 + 0.1 * 20)) < 1e-9);
   assert.ok(Math.abs(workCost(o, 1e6, { hit: 0, out: 0.7 }) - (0.3 * 4 + 0.7 * 20)) < 1e-9);
   assert.equal(workCost(d, 1e6, { hit: 0, out: 0 }, true), 0.15); assert.equal(workCost(o, 1e6, { hit: 0, out: 0 }, true), 4);
   const x = swap(o, d, 1e6, 'zh'); assert.ok(x.known && Math.abs(swap(d, o, x.tokens, 'zh').tokens - 1e6) < 1e-6);
-  assert.deepEqual(swap(o, M['grok-4-7'], 5, 'zh'), { tokens: 5, known: false });
+  assert.deepEqual(swap(o, M['grok'], 5, 'zh'), { tokens: 5, known: false });
   for (const m of Object.values(M)) if (m.maker) assert.match(data.prices.makers[m.maker].src, /^https:/);
 });

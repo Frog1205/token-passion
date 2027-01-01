@@ -45,7 +45,7 @@
     "code": 419
   },
   "models": {
-    "claude-fable-5-2": {
+    "claude-fable": {
       "name": "Claude Fable 5.2",
       "maker": "anthropic",
       "hit": 0.2,
@@ -59,7 +59,7 @@
       },
       "tokBy": "估算"
     },
-    "claude-opus-5-6": {
+    "claude-opus": {
       "name": "Claude Opus 5.6",
       "maker": "anthropic",
       "hit": 0.2,
@@ -73,7 +73,7 @@
       },
       "tokBy": "估算"
     },
-    "claude-sonnet-5-6": {
+    "claude-sonnet": {
       "name": "Claude Sonnet 5.6",
       "maker": "anthropic",
       "hit": 0.1,
@@ -87,7 +87,7 @@
       },
       "tokBy": "估算"
     },
-    "claude-haiku-5-5": {
+    "claude-haiku": {
       "name": "Claude Haiku 5.5",
       "maker": "anthropic",
       "hit": 0.01,
@@ -102,7 +102,7 @@
       "tokBy": "估算",
       "rule": "输入超过 10 万 token，全部按 5 倍"
     },
-    "gpt-6-3-astra": {
+    "gpt-astra": {
       "name": "GPT-6.3 Astra",
       "maker": "openai",
       "hit": 0.4,
@@ -117,7 +117,7 @@
       "tokBy": "基准",
       "rule": "输入超过 27.2 万 token，输入 2 倍、输出 1.5 倍"
     },
-    "gpt-6-2-sol": {
+    "gpt-sol": {
       "name": "GPT-6.2 Sol",
       "maker": "openai",
       "hit": 0.1,
@@ -132,7 +132,7 @@
       "tokBy": "基准",
       "rule": "输入超过 27.2 万 token，输入 2 倍、输出 1.5 倍"
     },
-    "gpt-6-luna": {
+    "gpt-luna": {
       "name": "GPT-6 Luna",
       "maker": "openai",
       "hit": 0.01,
@@ -147,7 +147,7 @@
       "tokBy": "基准",
       "rule": "输入超过 27.2 万 token，输入 2 倍、输出 1.5 倍"
     },
-    "gemini-4-carbon": {
+    "gemini-carbon": {
       "name": "Gemini 4 Carbon",
       "maker": "google",
       "hit": 0.2,
@@ -160,9 +160,10 @@
         "code": 1.14
       },
       "tokBy": "实测",
-      "rule": "2027 年 1 月 12 日起，缓存写入 1.25 倍"
+      "rule": "2027 年 1 月 12 日起，缓存写入 1.25 倍",
+      "ruleUntil": "2027-01-12"
     },
-    "gemini-4-hydrogen": {
+    "gemini-hydrogen": {
       "name": "Gemini 4 Hydrogen",
       "maker": "google",
       "hit": 0.075,
@@ -175,9 +176,10 @@
         "code": 1.14
       },
       "tokBy": "实测",
-      "rule": "2027 年 1 月 12 日起，缓存写入 1.25 倍"
+      "rule": "2027 年 1 月 12 日起，缓存写入 1.25 倍",
+      "ruleUntil": "2027-01-12"
     },
-    "gemini-3-8-flash": {
+    "gemini-flash": {
       "name": "Gemini 3.8 Flash",
       "maker": "google",
       "hit": 0.15,
@@ -190,9 +192,10 @@
         "code": 1.14
       },
       "tokBy": "实测",
-      "rule": "2027 年 1 月 1 日起涨价一倍，已按新价"
+      "rule": "2027 年 1 月 1 日起涨价一倍，已按新价",
+      "ruleUntil": "2027-03-01"
     },
-    "grok-4-7": {
+    "grok": {
       "name": "Grok 4.7",
       "maker": "xai",
       "hit": 0.5,
@@ -201,7 +204,7 @@
       "out": 6,
       "rule": "输入达到 20 万 token，全部 2 倍"
     },
-    "deepseek-v4-1-flash": {
+    "deepseek-flash": {
       "name": "DeepSeek V4.1 Flash",
       "maker": "deepseek",
       "hit": 0.006,
@@ -217,7 +220,7 @@
       "rule": "高峰价。工作日 UTC 1–4 点和 6–10 点以外，半价",
       "off": 0.5
     },
-    "deepseek-v4-pro": {
+    "deepseek-pro": {
       "name": "DeepSeek V4 Pro",
       "maker": "deepseek",
       "hit": 0.044,
@@ -233,7 +236,7 @@
       "rule": "高峰价。工作日 UTC 1–4 点和 6–10 点以外，半价",
       "off": 0.5
     },
-    "kimi-k3-1-pro": {
+    "kimi-pro": {
       "name": "Kimi K3.1 Pro",
       "maker": "kimi",
       "hit": 0.2,
@@ -241,7 +244,7 @@
       "miss": 2,
       "out": 10
     },
-    "kimi-k3-2-flash": {
+    "kimi-flash": {
       "name": "Kimi K3.2 Flash",
       "maker": "kimi",
       "hit": 0.006,
@@ -249,7 +252,7 @@
       "miss": 0.3,
       "out": 1.2
     },
-    "glm-5-4": {
+    "glm": {
       "name": "GLM-5.4",
       "maker": "zai",
       "hit": 0.26,
@@ -257,7 +260,7 @@
       "miss": 1.4,
       "out": 4.4
     },
-    "minimax-m4": {
+    "minimax": {
       "name": "MiniMax M4",
       "maker": "minimax",
       "hit": 0.05,
@@ -271,7 +274,7 @@
       },
       "tokBy": "实测"
     },
-    "qwen4-max": {
+    "qwen-max": {
       "name": "Qwen4 Max",
       "maker": "qwen",
       "hit": 0.15,

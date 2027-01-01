@@ -10,8 +10,8 @@
 | 等级 | 从火星到恒星七级看「火力」，再用火候分看烧得值不值；也在这里挂火墙 |
 | 焚诀 | 可以直接复制的做法，分省火、旺火、找柴三类 |
 | 兵器谱 | 全球开发者用什么工具的公开数据，你自己的配置，以及多个智能体怎么配合、各烧多少 |
-| 汇率 | 在 Claude、GPT、Gemini、DeepSeek 等之间换算 token 和价格 |
-| 片场 | 短剧、短片和广告要烧多少 token、花多少钱 |
+| 度量衡 | 在 Claude、GPT、Gemini、DeepSeek 等之间换算 token 和价格 |
+| 造梦 | 短剧、短片和广告要烧多少 token、花多少钱 |
 | 2027 预测 | 拨翻倍速度推到年底；五个有正反证据的问题放进同一个计算器里比 |
 
 账本只存在访问者自己的浏览器里。网站没有后台、账号和统计。
@@ -41,6 +41,18 @@ npm test
 3. 之后每次合并到 `main` 都会自动检查并发布。网站会自动认出仓库地址，GitHub 入口和「去 GitHub 提交」按钮随之生效。
 
 GitHub Pages 在国内有时较慢。`npm run build` 生成的 `dist/` 是纯静态文件，可以放到任何静态托管上；这时请在 `site.config.json` 里填好 `"repo": "用户名/仓库名"`。
+
+## 自动更新
+
+每周一，仓库会自己去各家官网核对模型和价格（`.github/workflows/update.yml`）。出了新版本就换上，价格变了就改，检查通过直接上线。拿不准的不动，写进一条 [Issue](https://github.com/Frog1205/token-passion/issues)。
+
+想马上跑一次：打开 [Actions → Update models and prices](https://github.com/Frog1205/token-passion/actions/workflows/update.yml)，点 **Run workflow**。本地试跑、不写文件：
+
+```bash
+npm run update -- --dry
+```
+
+换人或换 AI 工具接手，先看 [AGENTS.md](AGENTS.md)。
 
 ## 目录
 
