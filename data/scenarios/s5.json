@@ -1,0 +1,45 @@
+{
+  "id": "s5",
+  "title": "视频会不会成为大头",
+  "claim": "短剧、广告和剪辑都交给模型，创作者的账单超过程序员。",
+  "params": {
+    "budget": 300,
+    "price": 7,
+    "cut": 0,
+    "local": 0,
+    "tasks": 1,
+    "per": 5.8
+  },
+  "evidence": [
+    {
+      "side": "支持",
+      "text": "5 秒 1080p 视频约 24.3 万 token，按 Seedance 2.0 计价约 1.87 美元。",
+      "src": "https://docs.byteplus.com/en/docs/modelark/model-pricing"
+    },
+    {
+      "side": "支持",
+      "text": "Higgsfield 2026 年 11 月年化收入超过 15 亿美元，六周前刚过 10 亿。",
+      "src": "https://higgsfield.ai/blog/higgsfield-1-5b-annualized-revenue-run-rate"
+    },
+    {
+      "side": "反对",
+      "text": "字节跳动 CEO 梁汝波称，视频生成只占公司推理 token 的 1.4%。",
+      "src": "https://tech.ifeng.com/c/8ytlsQcvkaM"
+    }
+  ],
+  "en": {
+    "title": "Will video take over?",
+    "claim": "Short drama, ads and editing move to models, and creators outspend programmers.",
+    "evidence": [
+      {
+        "text": "Five seconds of 1080p video is about 243K tokens, roughly $1.87 on Seedance 2.0."
+      },
+      {
+        "text": "Higgsfield passed a $1.5B annualized run rate in November 2026, six weeks after $1B."
+      },
+      {
+        "text": "ByteDance CEO Liang Rubo says video is only 1.4% of the company’s inference tokens."
+      }
+    ]
+  }
+}

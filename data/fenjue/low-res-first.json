@@ -1,0 +1,27 @@
+{
+  "id": "low-res-first",
+  "name": "低清试镜诀",
+  "goal": "省火",
+  "motto": "先用 480p 抽卡，定了再出 1080p。",
+  "why": "视频 token 按像素算，480p 一条只要 1080p 的五分之一。试 5 次低清，约等于试 1 次高清。",
+  "steps": [
+    "先用 480p 生成，只看动作、构图和节奏。",
+    "挑出能用的一条，记下提示词、参考图和种子。",
+    "用同样的设置出 1080p。",
+    "脸和字有问题，再单独重做那几秒。"
+  ],
+  "prompt": "我要拍这个镜头：{{镜头描述}}\n\n请写一条视频生成提示词，按顺序包含：景别、主体和动作、运镜、光线、时长。只写一个动作。再给两个变体，每个只改一处，并说明改了什么。",
+  "author": "Token Passion",
+  "en": {
+    "name": "Screen Test in 480p",
+    "motto": "Roll the dice at 480p, then render in 1080p.",
+    "why": "Video tokens follow pixels. A 480p clip costs a fifth of 1080p, so five low-res tries cost about one high-res try.",
+    "steps": [
+      "Generate at 480p and judge only motion, framing and pace.",
+      "Pick the keeper and note its prompt, references and seed.",
+      "Render 1080p with the same settings.",
+      "If a face or text is off, redo only those seconds."
+    ],
+    "prompt": "I want to shoot this: {{describe the shot}}\n\nWrite one video prompt covering, in order: shot size, subject and action, camera move, light, length. One action only. Then give two variants that each change a single thing, and say what changed."
+  }
+}

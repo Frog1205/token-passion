@@ -1,0 +1,27 @@
+{
+  "id": "local-sieve",
+  "name": "本地先筛诀",
+  "goal": "省火",
+  "motto": "粗活本地干，难题再上云。",
+  "why": "分类、去重、提取、脱敏，本地小模型通常够用，数据也不用外传。",
+  "steps": [
+    "列出一周内重复最多的三类小活。",
+    "先各拿 20 条让本地模型跑，人工对一遍。",
+    "合格的留在本地，不合格的交给云端。",
+    "每月重新抽查一次。"
+  ],
+  "prompt": "把下面的内容分成三类：A 可直接处理，B 需要更强的模型，C 需要人看。每条只输出编号、类别和不超过 10 个字的理由。拿不准就归 B。\n\n{{粘贴内容}}",
+  "author": "Token Passion",
+  "en": {
+    "name": "Local Sieve",
+    "motto": "Rough work at home, hard work in the cloud.",
+    "why": "Small local models usually handle sorting, deduping, extraction and redaction, and your data stays with you.",
+    "steps": [
+      "List the three small jobs you repeat most in a week.",
+      "Run 20 samples of each on a local model and check them by hand.",
+      "Keep what passes local. Send the rest to the cloud.",
+      "Spot-check again every month."
+    ],
+    "prompt": "Sort the items below into three groups: A can be handled directly, B needs a stronger model, C needs a person. For each, output only its number, its group and a reason of ten words or fewer. When unsure, choose B.\n\n{{paste items}}"
+  }
+}

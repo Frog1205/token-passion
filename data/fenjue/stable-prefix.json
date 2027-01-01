@@ -1,0 +1,27 @@
+{
+  "id": "stable-prefix",
+  "name": "前缀别动诀",
+  "goal": "省火",
+  "motto": "不变的放前面，会变的放最后。",
+  "why": "提示词缓存从开头匹配。开头改一个字，后面都要重新计费。",
+  "steps": [
+    "角色、规则、参考资料放最前面，不再改。",
+    "时间、问题、临时数据放最后。",
+    "对话中途不增减工具，不改系统提示词。",
+    "缓存读取占比低，就查开头有没有被改过。"
+  ],
+  "prompt": "检查下面这段提示词：哪些内容每次都一样，哪些每次会变？请重排成「固定部分在前、变化部分在后」，并指出会让缓存失效的字段。\n\n{{粘贴你的提示词}}",
+  "author": "Token Passion",
+  "en": {
+    "name": "Freeze the Prefix",
+    "motto": "What never changes goes first. What changes goes last.",
+    "why": "Prompt caching matches from the start. Change one word at the top and everything after it is billed again.",
+    "steps": [
+      "Put the role, rules and reference material first, then leave them alone.",
+      "Put the time, the question and temporary data last.",
+      "Do not add tools or edit the system prompt mid-conversation.",
+      "If cache reads are low, check whether the start has changed."
+    ],
+    "prompt": "Look at the prompt below. Which parts are the same every time, and which change? Reorder it with the fixed parts first and the changing parts last, and point out any field that would break caching.\n\n{{paste your prompt}}"
+  }
+}

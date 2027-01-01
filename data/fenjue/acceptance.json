@@ -1,0 +1,25 @@
+{
+  "id": "acceptance",
+  "name": "自带验收诀",
+  "goal": "旺火",
+  "motto": "给标准，让它自己查。",
+  "why": "有了验收标准，它能自己发现错误。",
+  "steps": [
+    "写出能判断对错的标准：测试命令、样例、字数或格式。",
+    "要求它交付前逐条自查。",
+    "要求它贴出检查结果。"
+  ],
+  "prompt": "任务：{{任务}}\n\n验收标准：\n1. {{标准一}}\n2. {{标准二}}\n\n交付前逐条检查，写明每条的检查方法和结果。没通过就继续改；实在做不到，直接说哪条没做到、为什么。",
+  "author": "Token Passion",
+  "en": {
+    "name": "Exam Included",
+    "motto": "Give it the standard and let it check itself.",
+    "why": "With acceptance criteria, it can find its own mistakes.",
+    "steps": [
+      "Write criteria that can be judged: a test command, examples, length or format.",
+      "Ask it to check each one before delivering.",
+      "Ask it to show the results of each check."
+    ],
+    "prompt": "Task: {{task}}\n\nAcceptance criteria:\n1. {{criterion one}}\n2. {{criterion two}}\n\nBefore you deliver, check each criterion and show how you checked it and what you found. If one fails, keep working. If one is impossible, say which and why."
+  }
+}

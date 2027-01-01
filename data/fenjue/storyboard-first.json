@@ -1,0 +1,27 @@
+{
+  "id": "storyboard-first",
+  "name": "分镜先行诀",
+  "goal": "旺火",
+  "motto": "图定了，再动。",
+  "why": "一张图比一段视频便宜得多。角色和构图在图里改好，视频就少抽几次。",
+  "steps": [
+    "把剧本拆成镜头表，每个镜头 3 到 8 秒。",
+    "每个角色先定一张参考图，全剧共用。",
+    "逐镜出首帧图，改到满意。",
+    "用首帧生成视频，只描述动作和运镜。"
+  ],
+  "prompt": "把下面这一集拆成镜头表。每行写：镜号、秒数、景别、画面、动作、台词、需要的角色参考图。单个镜头 3 到 8 秒，总时长不超过 {{秒数}}。最后列出可以复用同一场景的镜头。\n\n{{粘贴剧本}}",
+  "author": "Token Passion",
+  "en": {
+    "name": "Boards Before Camera",
+    "motto": "Lock the picture, then make it move.",
+    "why": "A still is far cheaper than a clip. Fix the character and framing in stills and you need fewer video takes.",
+    "steps": [
+      "Break the script into shots of 3 to 8 seconds.",
+      "Make one reference image per character and use it throughout.",
+      "Generate the first frame of each shot until it is right.",
+      "Animate from that frame, describing only action and camera."
+    ],
+    "prompt": "Break this episode into a shot list. For each shot give: number, seconds, shot size, picture, action, dialogue, and which character references it needs. Shots run 3 to 8 seconds and the total stays under {{seconds}}. End with the shots that can share a set.\n\n{{paste the script}}"
+  }
+}

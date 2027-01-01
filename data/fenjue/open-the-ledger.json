@@ -1,0 +1,25 @@
+{
+  "id": "open-the-ledger",
+  "name": "开炉对账诀",
+  "goal": "省火",
+  "motto": "先看清烧在哪。",
+  "why": "编码智能体的大头，常常是反复读取的上下文。",
+  "steps": [
+    "运行 npx ccusage daily --json。",
+    "导入「token 去哪了」。",
+    "只改最大的一项，下月再看。"
+  ],
+  "prompt": "这是我最近一个月的 token 用量。请指出最大的一项、最可能浪费的一项，并各给一个本周就能做的改动。不要泛泛而谈，每条都要引用数据。\n\n{{粘贴 ccusage 输出}}",
+  "author": "Token Passion",
+  "en": {
+    "name": "Read the Meter",
+    "motto": "See where it burns first.",
+    "why": "With coding agents, most of it is often context being read again and again.",
+    "steps": [
+      "Run npx ccusage daily --json.",
+      "Import it in “Where tokens go”.",
+      "Fix only the largest item, then look again next month."
+    ],
+    "prompt": "Here is my token usage for the past month. Point out the largest item and the one most likely to be waste, and give me one change for each that I can make this week. Be specific and cite the data every time.\n\n{{paste ccusage output}}"
+  }
+}

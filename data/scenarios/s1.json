@@ -1,0 +1,45 @@
+{
+  "id": "s1",
+  "title": "订阅额度不够用",
+  "claim": "智能体越跑越久，包月套餐撑不住重度用户。",
+  "params": {
+    "budget": 100,
+    "price": 1,
+    "cut": 0,
+    "local": 0,
+    "tasks": 6,
+    "per": 2
+  },
+  "evidence": [
+    {
+      "side": "支持",
+      "text": "编码智能体用户的中位数在 2026 年 10 月达到每周 5,800 万 token，一年涨到约 8 倍。",
+      "src": "https://jellyfish.co/ai-engineering-trends/"
+    },
+    {
+      "side": "支持",
+      "text": "GitHub Copilot 从 2026 年 6 月 1 日起全部改为按用量计费。",
+      "src": "https://github.blog/news-insights/company-news/github-copilot-is-moving-to-usage-based-billing/"
+    },
+    {
+      "side": "反对",
+      "text": "Claude Code 企业用户平均每个活跃日约 13 美元，九成用户低于 30 美元。",
+      "src": "https://code.claude.com/docs/en/costs"
+    }
+  ],
+  "en": {
+    "title": "Subscriptions run dry",
+    "claim": "Agents run longer and longer, and flat-rate plans cannot keep up with heavy users.",
+    "evidence": [
+      {
+        "text": "The median coding-agent user reached 58M tokens a week in October 2026, about 8× a year earlier."
+      },
+      {
+        "text": "GitHub Copilot moved every plan to usage-based billing on June 1, 2026."
+      },
+      {
+        "text": "Claude Code enterprise users average about $13 per active day, and 90% stay under $30."
+      }
+    ]
+  }
+}

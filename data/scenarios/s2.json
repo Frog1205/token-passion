@@ -1,0 +1,45 @@
+{
+  "id": "s2",
+  "title": "价格继续跳水",
+  "claim": "缓存和便宜模型把单价压到几乎可以忽略。",
+  "params": {
+    "budget": 100,
+    "price": 1,
+    "cut": 70,
+    "local": 0,
+    "tasks": 6,
+    "per": 2
+  },
+  "evidence": [
+    {
+      "side": "支持",
+      "text": "OpenRouter 上每百万 token 的平均价格，2026 年从约 0.88 美元降到 0.14 美元，降了 84%。",
+      "src": "https://openrouter.ai/data/newsletter/state-of-ai-2026"
+    },
+    {
+      "side": "支持",
+      "text": "MiniMax Sparse Attention 2 把单层 KV cache 缩到 M3 的四分之一。",
+      "src": "https://arxiv.org/abs/2612.07395"
+    },
+    {
+      "side": "反对",
+      "text": "据报道，DeepSeek 2026 年上调部分 V4 价格，个别涨幅超过 10 倍。",
+      "src": "https://www.infoworld.com/article/4209439/deepseek-raises-some-v4-prices-by-more-than-10x-as-ai-demand-strains-capacity.html"
+    }
+  ],
+  "en": {
+    "title": "Prices keep falling",
+    "claim": "Caching and cheap models push the price per token close to nothing.",
+    "evidence": [
+      {
+        "text": "The average price on OpenRouter fell 84% in 2026, from about $0.88 to $0.14 per million tokens."
+      },
+      {
+        "text": "MiniMax Sparse Attention 2 cuts the per-layer KV cache to a quarter of M3’s."
+      },
+      {
+        "text": "DeepSeek reportedly raised some V4 prices in 2026, a few by more than 10×."
+      }
+    ]
+  }
+}

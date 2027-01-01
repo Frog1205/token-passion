@@ -1,0 +1,189 @@
+{
+  "world": {
+    "v": 1820,
+    "low": 1540,
+    "high": 2410,
+    "month": "2026-12",
+    "people": 8300000000.0,
+    "src": "https://throughputindex.com/",
+    "srcName": "Throughput Index",
+    "alt": {
+      "v": 2110,
+      "src": "https://tokensperday.com/",
+      "srcName": "Tokens Per Day"
+    }
+  },
+  "china": {
+    "people": 1400000000.0
+  },
+  "now": [
+    {
+      "name": "全球，估算",
+      "when": "2026.12",
+      "v": 1820,
+      "approx": true,
+      "src": "https://throughputindex.com/",
+      "srcName": "Throughput Index",
+      "en": {
+        "name": "World, estimate",
+        "when": "Dec 2026"
+      }
+    },
+    {
+      "name": "中国",
+      "when": "2026.11",
+      "v": 1200,
+      "over": true,
+      "src": "https://m.gmw.cn/2026-12/26/content_1304598589.htm",
+      "srcName": "光明网",
+      "en": {
+        "name": "China",
+        "when": "Nov 2026",
+        "srcName": "Guangming Online"
+      }
+    },
+    {
+      "name": "Google",
+      "when": "2026.5",
+      "v": 105,
+      "approx": true,
+      "src": "https://blog.google/innovation-and-ai/sundar-pichai-io-2026/",
+      "srcName": "Google",
+      "en": {
+        "when": "May 2026"
+      }
+    },
+    {
+      "name": "OpenRouter",
+      "when": "2026.11",
+      "v": 36,
+      "approx": true,
+      "src": "https://openrouter.ai/state-of-ai/2026",
+      "srcName": "OpenRouter",
+      "en": {
+        "when": "Nov 2026"
+      }
+    }
+  ],
+  "daily": [
+    {
+      "when": "2024 初",
+      "v": 0.1,
+      "src": "https://cj.sina.com.cn/articles/view/1784473157/6a5ce64502003hmii",
+      "srcName": "新浪财经",
+      "month": "2024-01",
+      "en": {
+        "when": "Early 2024",
+        "srcName": "Sina Finance",
+        "name": "China"
+      },
+      "name": "中国"
+    },
+    {
+      "when": "2025 底",
+      "v": 100,
+      "src": "https://cj.sina.com.cn/articles/view/1784473157/6a5ce64502003hmii",
+      "srcName": "新浪财经",
+      "month": "2025-12",
+      "en": {
+        "when": "Late 2025",
+        "srcName": "Sina Finance",
+        "name": "China"
+      },
+      "name": "中国"
+    },
+    {
+      "when": "2026.3",
+      "v": 140,
+      "src": "https://www.news.cn/20260324/3b85175c00a84ae1802f3d2a7d5544ae/c.html",
+      "srcName": "新华网",
+      "month": "2026-03",
+      "over": true,
+      "en": {
+        "when": "Mar 2026",
+        "srcName": "Xinhua",
+        "name": "China"
+      },
+      "name": "中国"
+    },
+    {
+      "when": "2026.6",
+      "v": 500,
+      "src": "https://m.gmw.cn/2026-12/26/content_1304598589.htm",
+      "srcName": "光明网",
+      "month": "2026-06",
+      "en": {
+        "when": "Jun 2026",
+        "srcName": "Guangming Online",
+        "name": "China"
+      },
+      "name": "中国"
+    },
+    {
+      "when": "2026.11",
+      "v": 1200,
+      "src": "https://m.gmw.cn/2026-12/26/content_1304598589.htm",
+      "srcName": "光明网",
+      "month": "2026-11",
+      "over": true,
+      "en": {
+        "when": "Nov 2026",
+        "srcName": "Guangming Online",
+        "name": "China"
+      },
+      "name": "中国"
+    }
+  ],
+  "google": [
+    {
+      "name": "Google",
+      "when": "2024.5",
+      "v": 0.3,
+      "approx": true,
+      "src": "https://blog.google/innovation-and-ai/sundar-pichai-io-2026/",
+      "srcName": "Google",
+      "en": {
+        "when": "May 2024"
+      }
+    },
+    {
+      "name": "Google",
+      "when": "2025.5",
+      "v": 16,
+      "approx": true,
+      "src": "https://blog.google/innovation-and-ai/sundar-pichai-io-2026/",
+      "srcName": "Google",
+      "en": {
+        "when": "May 2025"
+      }
+    },
+    {
+      "name": "Google",
+      "when": "2025.10",
+      "v": 43,
+      "approx": true,
+      "src": "https://the-decoder.com/google-boasts-1-3-quadrillion-tokens-each-month-but-the-figure-is-mostly-window-dressing/",
+      "srcName": "The Decoder",
+      "en": {
+        "when": "Oct 2025"
+      }
+    },
+    {
+      "name": "Google",
+      "when": "2026.5",
+      "v": 105,
+      "approx": true,
+      "src": "https://blog.google/innovation-and-ai/sundar-pichai-io-2026/",
+      "srcName": "Google",
+      "en": {
+        "when": "May 2026"
+      }
+    }
+  ],
+  "median": {
+    "month": 250000000.0,
+    "week": 58000000.0,
+    "src": "https://jellyfish.co/ai-engineering-trends/",
+    "srcName": "Jellyfish"
+  }
+}

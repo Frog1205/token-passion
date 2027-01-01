@@ -1,0 +1,25 @@
+{
+  "id": "blueprint-first",
+  "name": "先图纸后点火诀",
+  "goal": "旺火",
+  "motto": "先对齐，再动手。",
+  "why": "出方案只要几千 token，返工一轮可能几十万。",
+  "steps": [
+    "先只要方案，不许动手。",
+    "自己改一遍方案。",
+    "用定稿的方案开工。"
+  ],
+  "prompt": "先不要动手。请给出方案：你理解的目标、打算改动的地方、不会碰的地方、最可能出错的两处、怎么验证做完了。有歧义就列出来问我，最多 3 个问题。",
+  "author": "Token Passion",
+  "en": {
+    "name": "Blueprint Before Fire",
+    "motto": "Agree first, build second.",
+    "why": "A plan costs a few thousand tokens. Redoing one round can cost hundreds of thousands.",
+    "steps": [
+      "Ask for a plan only. No work yet.",
+      "Edit the plan yourself.",
+      "Start the work from the final plan."
+    ],
+    "prompt": "Do not start yet. Give me a plan: the goal as you understand it, what you will change, what you will leave alone, the two places most likely to go wrong, and how we will know it is done. If anything is ambiguous, ask me. Three questions at most."
+  }
+}

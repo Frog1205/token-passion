@@ -1,0 +1,107 @@
+{
+  "levels": [
+    {
+      "id": "spark",
+      "name": "火星",
+      "min": 0,
+      "line": "偶尔聊几句",
+      "en": {
+        "name": "Spark",
+        "line": "A chat now and then"
+      }
+    },
+    {
+      "id": "candle",
+      "name": "烛火",
+      "min": 1000000.0,
+      "line": "每天聊天",
+      "en": {
+        "name": "Candle",
+        "line": "Chatting daily"
+      }
+    },
+    {
+      "id": "stove",
+      "name": "灶火",
+      "min": 10000000.0,
+      "line": "偶尔用编码智能体",
+      "en": {
+        "name": "Stove",
+        "line": "Trying coding agents"
+      }
+    },
+    {
+      "id": "furnace",
+      "name": "炉火",
+      "min": 100000000.0,
+      "line": "天天用编码智能体，中位数在这一级",
+      "en": {
+        "name": "Furnace",
+        "line": "Coding with agents daily. The median user is here"
+      }
+    },
+    {
+      "id": "kiln",
+      "name": "窑火",
+      "min": 1000000000.0,
+      "line": "几个智能体并行",
+      "en": {
+        "name": "Kiln",
+        "line": "Several agents in parallel"
+      }
+    },
+    {
+      "id": "blast",
+      "name": "高炉",
+      "min": 10000000000.0,
+      "line": "智能体昼夜不停",
+      "en": {
+        "name": "Blast Furnace",
+        "line": "Agents around the clock"
+      }
+    },
+    {
+      "id": "star",
+      "name": "恒星",
+      "min": 100000000000.0,
+      "line": "公开排行榜前列",
+      "en": {
+        "name": "Star",
+        "line": "Top of the public leaderboards"
+      }
+    }
+  ],
+  "heat": {
+    "cacheWeight": 0.4,
+    "usedWeight": 0.6,
+    "grades": [
+      {
+        "min": 0,
+        "name": "夹生",
+        "line": "浪费偏多",
+        "en": {
+          "name": "Undercooked",
+          "line": "A lot goes to waste"
+        }
+      },
+      {
+        "min": 45,
+        "name": "文火",
+        "line": "还能再省",
+        "en": {
+          "name": "Simmering",
+          "line": "Room to save"
+        }
+      },
+      {
+        "min": 75,
+        "name": "炉火纯青",
+        "line": "几乎没浪费",
+        "en": {
+          "name": "Pure blue",
+          "line": "Almost no waste"
+        }
+      }
+    ]
+  }
+}

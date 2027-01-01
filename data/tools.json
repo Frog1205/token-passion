@@ -1,0 +1,421 @@
+[
+  {
+    "name": "Claude Code",
+    "kind": "code",
+    "plans": [
+      [
+        "Pro",
+        20
+      ],
+      [
+        "Max",
+        100
+      ],
+      [
+        "Ultra",
+        200
+      ]
+    ]
+  },
+  {
+    "name": "Codex",
+    "kind": "code",
+    "plans": [
+      [
+        "Plus",
+        20
+      ],
+      [
+        "Pro $100",
+        100
+      ],
+      [
+        "Pro $200",
+        200
+      ],
+      [
+        "Pro $500",
+        500
+      ]
+    ]
+  },
+  {
+    "name": "Antigravity",
+    "kind": "code",
+    "plans": [
+      [
+        "AI Pro",
+        20
+      ],
+      [
+        "AI Ultra 5x",
+        100
+      ],
+      [
+        "AI Ultra 20x",
+        200
+      ]
+    ]
+  },
+  {
+    "name": "Grok Build",
+    "kind": "code",
+    "plans": [
+      [
+        "X Plus",
+        8
+      ],
+      [
+        "X Premium",
+        30
+      ],
+      [
+        "X Super",
+        100
+      ],
+      [
+        "X Ultra",
+        200
+      ]
+    ]
+  },
+  {
+    "name": "GitHub Copilot",
+    "kind": "code",
+    "plans": [
+      [
+        "Pro",
+        10
+      ],
+      [
+        "Pro+",
+        39
+      ],
+      [
+        "Max",
+        100
+      ]
+    ]
+  },
+  {
+    "name": "Cursor",
+    "kind": "code",
+    "plans": []
+  },
+  {
+    "name": "OpenCode",
+    "kind": "code",
+    "plans": []
+  },
+  {
+    "name": "Kilo Code",
+    "kind": "code",
+    "plans": []
+  },
+  {
+    "name": "Cline",
+    "kind": "code",
+    "plans": []
+  },
+  {
+    "name": "pi",
+    "kind": "code",
+    "plans": []
+  },
+  {
+    "name": "Kimi Code",
+    "kind": "code",
+    "plans": [
+      [
+        "Code",
+        19
+      ]
+    ]
+  },
+  {
+    "name": "GLM Coding Plan",
+    "kind": "code",
+    "plans": [
+      [
+        "Lite",
+        18
+      ],
+      [
+        "Pro",
+        80
+      ],
+      [
+        "Max",
+        168
+      ]
+    ]
+  },
+  {
+    "name": "Qwen Code",
+    "kind": "code",
+    "plans": [
+      [
+        "Coding Plan Pro",
+        50
+      ]
+    ]
+  },
+  {
+    "name": "WorkBuddy",
+    "kind": "office",
+    "plans": [
+      [
+        "Pro",
+        10
+      ]
+    ]
+  },
+  {
+    "name": "Claude Cowork",
+    "kind": "office",
+    "plans": [
+      [
+        "Pro",
+        20
+      ],
+      [
+        "Max",
+        100
+      ],
+      [
+        "Ultra",
+        200
+      ]
+    ]
+  },
+  {
+    "name": "Hermes Agent",
+    "kind": "office",
+    "plans": []
+  },
+  {
+    "name": "OpenClaw",
+    "kind": "office",
+    "plans": []
+  },
+  {
+    "name": "Manus",
+    "kind": "office",
+    "plans": []
+  },
+  {
+    "name": "Genspark",
+    "kind": "office",
+    "plans": []
+  },
+  {
+    "name": "LibTV",
+    "kind": "video",
+    "plans": [
+      [
+        "标准版",
+        9.428571
+      ],
+      [
+        "进阶版",
+        28.428571
+      ],
+      [
+        "高级版",
+        95.571429
+      ]
+    ]
+  },
+  {
+    "name": "Higgsfield",
+    "kind": "video",
+    "plans": [
+      [
+        "Starter",
+        19
+      ],
+      [
+        "Plus",
+        59
+      ],
+      [
+        "Ultra",
+        129
+      ]
+    ]
+  },
+  {
+    "name": "Kling",
+    "kind": "video",
+    "plans": [
+      [
+        "Standard",
+        10
+      ],
+      [
+        "Pro",
+        33
+      ]
+    ]
+  },
+  {
+    "name": "即梦",
+    "kind": "video",
+    "plans": []
+  },
+  {
+    "name": "小云雀",
+    "kind": "video",
+    "plans": []
+  },
+  {
+    "name": "Runway",
+    "kind": "video",
+    "plans": [
+      [
+        "Standard",
+        15
+      ],
+      [
+        "Pro",
+        35
+      ],
+      [
+        "Max",
+        95
+      ]
+    ]
+  },
+  {
+    "name": "Google Flow",
+    "kind": "video",
+    "plans": [
+      [
+        "AI Pro",
+        20
+      ],
+      [
+        "AI Ultra",
+        200
+      ]
+    ]
+  },
+  {
+    "name": "LTX Studio",
+    "kind": "video",
+    "plans": [
+      [
+        "Lite",
+        15
+      ],
+      [
+        "Standard",
+        35
+      ],
+      [
+        "Pro",
+        125
+      ]
+    ]
+  },
+  {
+    "name": "Krea",
+    "kind": "video",
+    "plans": [
+      [
+        "Basic",
+        9
+      ],
+      [
+        "Pro",
+        35
+      ]
+    ]
+  },
+  {
+    "name": "Hailuo",
+    "kind": "video",
+    "plans": []
+  },
+  {
+    "name": "Vidu",
+    "kind": "video",
+    "plans": []
+  },
+  {
+    "name": "PixVerse",
+    "kind": "video",
+    "plans": []
+  },
+  {
+    "name": "CapCut",
+    "kind": "video",
+    "plans": []
+  },
+  {
+    "name": "HeyGen",
+    "kind": "video",
+    "plans": []
+  },
+  {
+    "name": "ChatGPT",
+    "kind": "chat",
+    "plans": [
+      [
+        "Go",
+        8
+      ],
+      [
+        "Plus",
+        20
+      ],
+      [
+        "Pro",
+        200
+      ]
+    ]
+  },
+  {
+    "name": "Claude",
+    "kind": "chat",
+    "plans": [
+      [
+        "Pro",
+        20
+      ],
+      [
+        "Max",
+        100
+      ]
+    ]
+  },
+  {
+    "name": "Gemini",
+    "kind": "chat",
+    "plans": [
+      [
+        "AI Pro",
+        20
+      ],
+      [
+        "AI Ultra",
+        200
+      ]
+    ]
+  },
+  {
+    "name": "OpenRouter",
+    "kind": "chat",
+    "plans": []
+  },
+  {
+    "name": "DeepSeek API",
+    "kind": "chat",
+    "plans": []
+  },
+  {
+    "name": "本地模型",
+    "kind": "chat",
+    "plans": []
+  }
+]

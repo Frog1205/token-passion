@@ -1,0 +1,27 @@
+{
+  "id": "find-firewood",
+  "name": "三问找柴诀",
+  "goal": "找柴",
+  "motto": "额度用不完，先问三句话。",
+  "why": "重复的、拖着的、请不起人做的，都可以交给 AI。",
+  "steps": [
+    "什么事每周都在重复？",
+    "什么事拖了三个月以上？",
+    "什么事以前请不起人做？",
+    "挑一件两小时内能见效的，先做。"
+  ],
+  "prompt": "请采访我，帮我找出适合交给 AI 的活。一次只问一个问题，围绕三个方向：每周重复的、拖了很久的、以前请不起人做的。问满 6 个后，列出 5 件事，按「省下的时间 ÷ 搭建难度」排序，并给出第一件事的第一步。",
+  "author": "Token Passion",
+  "en": {
+    "name": "Three Questions",
+    "motto": "Quota left over? Ask yourself three things.",
+    "why": "Anything repetitive, postponed or too expensive to hire for can go to AI.",
+    "steps": [
+      "What do I repeat every week?",
+      "What have I put off for more than three months?",
+      "What could I never afford to hire someone for?",
+      "Pick one that can show a result within two hours and start there."
+    ],
+    "prompt": "Interview me to find work I could hand to AI. Ask one question at a time, covering three areas: things I repeat every week, things I have put off, and things I could never afford to hire for. After six questions, list five tasks ranked by time saved ÷ setup effort, and give me the first step of the top one."
+  }
+}

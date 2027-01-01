@@ -1,0 +1,27 @@
+{
+  "id": "night-furnace",
+  "name": "守夜诀",
+  "goal": "找柴",
+  "motto": "睡前点火，早上收货。",
+  "why": "额度按时间重置，不用就过期。",
+  "steps": [
+    "列一张清单：整理旧笔记、补测试、写文档、批量摘要。",
+    "只给副本，不给删除和外发权限。",
+    "设好停止条件。",
+    "早上先看小结，再收货。"
+  ],
+  "prompt": "今晚你独立完成：{{任务}}\n\n边界：只在 {{目录或副本}} 内工作；不删除、不对外发送、不花钱。\n停止条件：全部完成，或同一个问题连续失败 3 次。\n结束时写小结：做了什么、没做什么、需要我决定什么。",
+  "author": "Token Passion",
+  "en": {
+    "name": "Night Shift",
+    "motto": "Light it at bedtime, collect in the morning.",
+    "why": "Quotas reset on a timer. Unused quota expires.",
+    "steps": [
+      "Keep a list: tidy old notes, add tests, write docs, summarize in bulk.",
+      "Work on a copy, with no permission to delete or send.",
+      "Set a stop condition.",
+      "Read the summary in the morning before you accept anything."
+    ],
+    "prompt": "Work on this alone tonight: {{task}}\n\nLimits: stay inside {{folder or copy}}. Do not delete anything, send anything or spend money.\nStop when everything is done, or when the same problem fails three times in a row.\nFinish with a summary: what you did, what you did not do, and what you need me to decide."
+  }
+}

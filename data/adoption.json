@@ -1,0 +1,192 @@
+[
+  {
+    "id": "so",
+    "name": "开发者调查",
+    "unit": "%",
+    "src": "https://survey.stackoverflow.co/2026/ai/data/ai-code-agent",
+    "srcName": "Stack Overflow 2026",
+    "note": "12,255 名用过编码智能体的开发者，过去一年用过哪些，可多选。",
+    "rows": [
+      [
+        "Claude Code",
+        65.5
+      ],
+      [
+        "GitHub Copilot",
+        58.7
+      ],
+      [
+        "Codex",
+        29.5
+      ],
+      [
+        "Cursor",
+        25.5
+      ],
+      [
+        "Antigravity",
+        16.0
+      ],
+      [
+        "OpenCode",
+        13.6
+      ],
+      [
+        "Windsurf",
+        6.5
+      ],
+      [
+        "Cline",
+        4.5
+      ]
+    ],
+    "group": "code",
+    "tail": "Grok Build 暂未出现在这些公开统计里。"
+  },
+  {
+    "id": "jb",
+    "name": "工作中使用",
+    "unit": "%",
+    "src": "https://www.digitalapplied.com/blog/ai-coding-adoption-statistics-2026-50-data-points",
+    "srcName": "JetBrains 2026",
+    "note": "15,000 多名职业开发者，2026 年 5 月到 7 月。",
+    "rows": [
+      [
+        "Claude Code",
+        39
+      ],
+      [
+        "GitHub Copilot",
+        21
+      ],
+      [
+        "Codex",
+        16
+      ],
+      [
+        "Cursor",
+        12
+      ],
+      [
+        "Antigravity",
+        6
+      ]
+    ],
+    "group": "code",
+    "tail": "Grok Build 暂未出现在这些公开统计里。"
+  },
+  {
+    "id": "or",
+    "name": "按 token 量",
+    "unit": "T",
+    "src": "https://openrouter.ai/blog/insights/ai-coding-agents/",
+    "srcName": "OpenRouter",
+    "note": "2026 年 10 月 4 日到 11 月 2 日，只含走 OpenRouter 的用量，不含各家订阅。",
+    "rows": [
+      [
+        "Hermes Agent",
+        52.5
+      ],
+      [
+        "Claude Code",
+        44.7
+      ],
+      [
+        "Kilo Code",
+        23.6
+      ],
+      [
+        "pi",
+        16.6
+      ],
+      [
+        "Codex",
+        13.2
+      ],
+      [
+        "Cline",
+        11.1
+      ],
+      [
+        "OpenClaw",
+        10.8
+      ],
+      [
+        "omp",
+        9.4
+      ],
+      [
+        "OpenHands",
+        2.9
+      ]
+    ],
+    "group": "code",
+    "tail": "Grok Build 暂未出现在这些公开统计里。"
+  },
+  {
+    "id": "of",
+    "group": "office",
+    "name": "月搜索量",
+    "unit": "K",
+    "src": "https://www.hedwigai.com/blog/ai-agents",
+    "srcName": "Hedwig AI",
+    "note": "2026 年，全球每月搜索次数，只反映关注度。",
+    "tail": "WorkBuddy 不在这份统计里，媒体报道它 2026 年 6 月月活超过 2,000 万。",
+    "rows": [
+      [
+        "Hermes Agent",
+        823
+      ],
+      [
+        "OpenClaw",
+        450
+      ],
+      [
+        "Claude Cowork",
+        368
+      ]
+    ]
+  },
+  {
+    "id": "vr",
+    "group": "video",
+    "name": "年化收入",
+    "unit": "$M",
+    "src": "https://higgsfield.ai/blog/higgsfield-1-5b-annualized-revenue-run-rate",
+    "srcName": "Higgsfield",
+    "more": [
+      [
+        "https://www.kucoin.com/news/flash/ai-video-platform-liblib-secures-300m-in-b-round-valued-at-2b",
+        "Liblib"
+      ],
+      [
+        "https://report-ai.org/indexes/enterprise-ai/ai-video-generation-statistics-2026/",
+        "Report AI"
+      ]
+    ],
+    "note": "公司自报或媒体估算，时间从 2025 年 10 月到 2026 年 11 月不等。LibTV 为母公司 Liblib 的数字，Kling 的说法在 2.4 亿到 5 亿美元之间。",
+    "tail": "即梦、小云雀没有公开收入。",
+    "rows": [
+      [
+        "Higgsfield",
+        1500
+      ],
+      [
+        "Kling",
+        500
+      ],
+      [
+        "LibTV",
+        300
+      ],
+      [
+        "Runway",
+        300
+      ],
+      [
+        "HeyGen",
+        200
+      ]
+    ]
+  }
+]

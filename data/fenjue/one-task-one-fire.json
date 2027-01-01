@@ -1,0 +1,25 @@
+{
+  "id": "one-task-one-fire",
+  "name": "一事一炉诀",
+  "goal": "省火",
+  "motto": "换一件事，就开一个新对话。",
+  "why": "每多一轮，前面的内容都要重读。开场 2 万、每轮加 3000 token，20 轮连着聊读 97 万，拆成 4 段读 52 万。",
+  "steps": [
+    "做完就收尾，写一段交接摘要。",
+    "新对话只带摘要和必要文件。",
+    "它开始忘事或绕圈时，也该换了。"
+  ],
+  "prompt": "我们要换一个新对话继续。请写一份交接：目标、已完成、关键决定和原因、还没解决的问题、下一步。控制在 400 字内，只写新对话必须知道的。",
+  "author": "Token Passion",
+  "en": {
+    "name": "One Job, One Fire",
+    "motto": "New task, new chat.",
+    "why": "Every round rereads everything before it. Starting at 20K and adding 3K a round, one 20-round chat reads 970K tokens. Split into four, it reads 520K.",
+    "steps": [
+      "When a job is done, ask for a handoff note.",
+      "Start the new chat with only the note and the files it needs.",
+      "If it starts forgetting or going in circles, start over too."
+    ],
+    "prompt": "We are moving to a new chat. Write a handoff: the goal, what is done, key decisions and why, open problems, and the next step. Keep it under 300 words and include only what the new chat must know."
+  }
+}

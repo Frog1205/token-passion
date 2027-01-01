@@ -1,0 +1,32 @@
+{
+  "id": "solo",
+  "name": "单炉循环",
+  "line": "一个智能体做到底。",
+  "fit": "改一个功能、写一篇稿",
+  "risk": "轮数越多，上下文越大",
+  "stages": [
+    {
+      "name": "主智能体",
+      "does": "边想边用工具",
+      "parallel": 1,
+      "rounds": 30,
+      "base": 20000,
+      "inc": 3000,
+      "out": 600,
+      "model": "claude-opus-5-6"
+    }
+  ],
+  "author": "Token Passion",
+  "en": {
+    "name": "Lone Furnace",
+    "line": "One agent, start to finish.",
+    "fit": "One feature, one article",
+    "risk": "More rounds, bigger context",
+    "stages": [
+      {
+        "name": "Main agent",
+        "does": "Thinks and uses tools"
+      }
+    ]
+  }
+}

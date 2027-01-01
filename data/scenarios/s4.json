@@ -1,0 +1,37 @@
+{
+  "id": "s4",
+  "title": "烧得多，不等于做得多",
+  "claim": "额度充足以后，缺的是值得交给智能体的工作。",
+  "params": {
+    "budget": 100,
+    "price": 1,
+    "cut": 50,
+    "local": 40,
+    "tasks": 3,
+    "per": 2
+  },
+  "evidence": [
+    {
+      "side": "支持",
+      "text": "Jellyfish 的研究：token 用到 10 倍，产出只到约 2 倍。",
+      "src": "https://workos.com/blog/nicholas-arcolano-jellyfish-token-maxing-diminishing-returns"
+    },
+    {
+      "side": "反对",
+      "text": "OpenRouter 上智能体占 token 的比例一年内从 19% 升到 79%。",
+      "src": "https://openrouter.ai/data/newsletter/state-of-ai-2026"
+    }
+  ],
+  "en": {
+    "title": "More tokens, not more output",
+    "claim": "Once quota is plentiful, work worth handing to an agent becomes the scarce part.",
+    "evidence": [
+      {
+        "text": "Jellyfish found that 10× the tokens buys only about 2× the output."
+      },
+      {
+        "text": "Agents went from 19% to 79% of OpenRouter tokens in a year."
+      }
+    ]
+  }
+}

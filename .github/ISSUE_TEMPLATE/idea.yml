@@ -1,0 +1,7 @@
+name: Idea / 想法
+description: A feature, a wrong number, something unclear / 功能、数字有误、看不懂的地方
+body:
+  - type: textarea
+    id: what
+    attributes: { label: Idea / 想法 }
+    validations: { required: true }

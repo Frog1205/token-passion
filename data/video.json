@@ -1,0 +1,75 @@
+{
+  "sizes": [
+    [
+      "480p",
+      854,
+      480
+    ],
+    [
+      "720p",
+      1280,
+      720
+    ],
+    [
+      "1080p",
+      1920,
+      1080
+    ]
+  ],
+  "fps": 24,
+  "priceSrc": "https://docs.byteplus.com/en/docs/modelark/model-pricing",
+  "priceName": "BytePlus",
+  "facts": [
+    {
+      "big": "24.3 万",
+      "text": "5 秒 1080p 视频的 token",
+      "src": "https://docs.byteplus.com/en/docs/modelark/model-pricing",
+      "en": {
+        "big": "243K",
+        "text": "tokens in 5 seconds of 1080p video"
+      }
+    },
+    {
+      "big": "1.4%",
+      "text": "视频占字节跳动推理 token 的比例，2026 年 12 月",
+      "src": "https://tech.ifeng.com/c/8ytlsQcvkaM",
+      "en": {
+        "text": "of ByteDance inference tokens go to video, December 2026"
+      }
+    },
+    {
+      "big": "26%",
+      "text": "换成算力卡时，虎嗅估算的下限",
+      "src": "https://www.huxiu.com/article/4914952.html",
+      "en": {
+        "text": "of its GPU hours, a lower bound estimated by Huxiu"
+      }
+    },
+    {
+      "big": "¥60",
+      "text": "1 分钟成片的算力成本，一个团队半年前是 ¥500",
+      "src": "https://www.huxiu.com/article/4918704.html",
+      "en": {
+        "big": "$9",
+        "text": "compute per finished minute for one team, down from $71 six months earlier"
+      }
+    }
+  ],
+  "models": [
+    [
+      "Seedance 2.0",
+      7,
+      7.7
+    ],
+    [
+      "Seedance 2.5",
+      10.7,
+      11.7
+    ],
+    [
+      "Seedance 2.6",
+      11.7,
+      12.8
+    ]
+  ]
+}

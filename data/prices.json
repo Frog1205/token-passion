@@ -1,0 +1,298 @@
+{
+  "asOf": "2027-01-01",
+  "usdCny": 7.0,
+  "makers": {
+    "anthropic": {
+      "name": "Anthropic",
+      "src": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    "openai": {
+      "name": "OpenAI",
+      "src": "https://developers.openai.com/api/docs/pricing"
+    },
+    "google": {
+      "name": "Google",
+      "src": "https://aistudio.google.com/docs/pricing"
+    },
+    "xai": {
+      "name": "xAI",
+      "src": "https://docs.grok.com/developers/models"
+    },
+    "deepseek": {
+      "name": "DeepSeek",
+      "src": "https://api-docs.deepseek.com/quick_start/pricing"
+    },
+    "kimi": {
+      "name": "Kimi",
+      "src": "https://platform.kimi.ai/docs/pricing/chat"
+    },
+    "zai": {
+      "name": "Z.ai",
+      "src": "https://docs.z.ai/guides/overview/pricing"
+    },
+    "minimax": {
+      "name": "MiniMax",
+      "src": "https://platform.minimax.io/docs/pricing/overview"
+    },
+    "qwen": {
+      "name": "Qwen",
+      "src": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
+    }
+  },
+  "chars": {
+    "zh": 729,
+    "en": 237,
+    "code": 419
+  },
+  "models": {
+    "claude-fable-5-2": {
+      "name": "Claude Fable 5.2",
+      "maker": "anthropic",
+      "hit": 0.2,
+      "write": 10,
+      "miss": 8,
+      "out": 40,
+      "tok": {
+        "zh": 1.4,
+        "en": 1.4,
+        "code": 1.4
+      },
+      "tokBy": "估算"
+    },
+    "claude-opus-5-6": {
+      "name": "Claude Opus 5.6",
+      "maker": "anthropic",
+      "hit": 0.2,
+      "write": 5,
+      "miss": 4,
+      "out": 20,
+      "tok": {
+        "zh": 1.4,
+        "en": 1.4,
+        "code": 1.4
+      },
+      "tokBy": "估算"
+    },
+    "claude-sonnet-5-6": {
+      "name": "Claude Sonnet 5.6",
+      "maker": "anthropic",
+      "hit": 0.1,
+      "write": 2.5,
+      "miss": 2,
+      "out": 10,
+      "tok": {
+        "zh": 1.4,
+        "en": 1.4,
+        "code": 1.4
+      },
+      "tokBy": "估算"
+    },
+    "claude-haiku-5-5": {
+      "name": "Claude Haiku 5.5",
+      "maker": "anthropic",
+      "hit": 0.01,
+      "write": 0.125,
+      "miss": 0.1,
+      "out": 0.5,
+      "tok": {
+        "zh": 1.4,
+        "en": 1.4,
+        "code": 1.4
+      },
+      "tokBy": "估算",
+      "rule": "输入超过 10 万 token，全部按 5 倍"
+    },
+    "gpt-6-3-astra": {
+      "name": "GPT-6.3 Astra",
+      "maker": "openai",
+      "hit": 0.4,
+      "write": 10,
+      "miss": 8,
+      "out": 40,
+      "tok": {
+        "zh": 1,
+        "en": 1,
+        "code": 1
+      },
+      "tokBy": "基准",
+      "rule": "输入超过 27.2 万 token，输入 2 倍、输出 1.5 倍"
+    },
+    "gpt-6-2-sol": {
+      "name": "GPT-6.2 Sol",
+      "maker": "openai",
+      "hit": 0.1,
+      "write": 2.5,
+      "miss": 2,
+      "out": 10,
+      "tok": {
+        "zh": 1,
+        "en": 1,
+        "code": 1
+      },
+      "tokBy": "基准",
+      "rule": "输入超过 27.2 万 token，输入 2 倍、输出 1.5 倍"
+    },
+    "gpt-6-luna": {
+      "name": "GPT-6 Luna",
+      "maker": "openai",
+      "hit": 0.01,
+      "write": 0.125,
+      "miss": 0.1,
+      "out": 0.5,
+      "tok": {
+        "zh": 1,
+        "en": 1,
+        "code": 1
+      },
+      "tokBy": "基准",
+      "rule": "输入超过 27.2 万 token，输入 2 倍、输出 1.5 倍"
+    },
+    "gemini-4-carbon": {
+      "name": "Gemini 4 Carbon",
+      "maker": "google",
+      "hit": 0.2,
+      "write": 4,
+      "miss": 4,
+      "out": 20,
+      "tok": {
+        "zh": 0.98,
+        "en": 1.08,
+        "code": 1.14
+      },
+      "tokBy": "实测",
+      "rule": "2027 年 1 月 12 日起，缓存写入 1.25 倍"
+    },
+    "gemini-4-hydrogen": {
+      "name": "Gemini 4 Hydrogen",
+      "maker": "google",
+      "hit": 0.075,
+      "write": 1.5,
+      "miss": 1.5,
+      "out": 7.5,
+      "tok": {
+        "zh": 0.98,
+        "en": 1.08,
+        "code": 1.14
+      },
+      "tokBy": "实测",
+      "rule": "2027 年 1 月 12 日起，缓存写入 1.25 倍"
+    },
+    "gemini-3-8-flash": {
+      "name": "Gemini 3.8 Flash",
+      "maker": "google",
+      "hit": 0.15,
+      "write": 1.5,
+      "miss": 1.5,
+      "out": 7.5,
+      "tok": {
+        "zh": 0.98,
+        "en": 1.08,
+        "code": 1.14
+      },
+      "tokBy": "实测",
+      "rule": "2027 年 1 月 1 日起涨价一倍，已按新价"
+    },
+    "grok-4-7": {
+      "name": "Grok 4.7",
+      "maker": "xai",
+      "hit": 0.5,
+      "write": 2,
+      "miss": 2,
+      "out": 6,
+      "rule": "输入达到 20 万 token，全部 2 倍"
+    },
+    "deepseek-v4-1-flash": {
+      "name": "DeepSeek V4.1 Flash",
+      "maker": "deepseek",
+      "hit": 0.006,
+      "write": 0.3,
+      "miss": 0.3,
+      "out": 1.2,
+      "tok": {
+        "zh": 0.86,
+        "en": 1.01,
+        "code": 1.03
+      },
+      "tokBy": "实测",
+      "rule": "高峰价。工作日 UTC 1–4 点和 6–10 点以外，半价",
+      "off": 0.5
+    },
+    "deepseek-v4-pro": {
+      "name": "DeepSeek V4 Pro",
+      "maker": "deepseek",
+      "hit": 0.044,
+      "write": 1.32,
+      "miss": 1.32,
+      "out": 3.96,
+      "tok": {
+        "zh": 0.86,
+        "en": 1.01,
+        "code": 1.03
+      },
+      "tokBy": "实测",
+      "rule": "高峰价。工作日 UTC 1–4 点和 6–10 点以外，半价",
+      "off": 0.5
+    },
+    "kimi-k3-1-pro": {
+      "name": "Kimi K3.1 Pro",
+      "maker": "kimi",
+      "hit": 0.2,
+      "write": 2,
+      "miss": 2,
+      "out": 10
+    },
+    "kimi-k3-2-flash": {
+      "name": "Kimi K3.2 Flash",
+      "maker": "kimi",
+      "hit": 0.006,
+      "write": 0.3,
+      "miss": 0.3,
+      "out": 1.2
+    },
+    "glm-5-4": {
+      "name": "GLM-5.4",
+      "maker": "zai",
+      "hit": 0.26,
+      "write": 1.4,
+      "miss": 1.4,
+      "out": 4.4
+    },
+    "minimax-m4": {
+      "name": "MiniMax M4",
+      "maker": "minimax",
+      "hit": 0.05,
+      "write": 0.8,
+      "miss": 0.8,
+      "out": 3.1,
+      "tok": {
+        "zh": 0.8,
+        "en": 1.0,
+        "code": 1.01
+      },
+      "tokBy": "实测"
+    },
+    "qwen4-max": {
+      "name": "Qwen4 Max",
+      "maker": "qwen",
+      "hit": 0.15,
+      "write": 1.875,
+      "miss": 1.5,
+      "out": 4.5,
+      "tok": {
+        "zh": 0.94,
+        "en": 1.03,
+        "code": 1.02
+      },
+      "tokBy": "实测",
+      "rule": "新加坡区价格。缓存命中按官方通则的 10% 计"
+    },
+    "local": {
+      "name": "本地模型",
+      "maker": "",
+      "hit": 0,
+      "write": 0,
+      "miss": 0,
+      "out": 0
+    }
+  }
+}

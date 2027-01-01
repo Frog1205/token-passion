@@ -1,0 +1,60 @@
+{
+  "id": "planner",
+  "name": "先谋后动",
+  "line": "旗舰模型出方案，便宜模型执行，旗舰验收。",
+  "fit": "步骤多、每步不难的活",
+  "risk": "方案要先看一遍",
+  "stages": [
+    {
+      "name": "规划",
+      "does": "读材料，出方案",
+      "parallel": 1,
+      "rounds": 4,
+      "base": 25000,
+      "inc": 4000,
+      "out": 2000,
+      "model": "gpt-6-3-astra"
+    },
+    {
+      "name": "执行",
+      "does": "照方案逐条完成",
+      "parallel": 1,
+      "rounds": 30,
+      "base": 12000,
+      "inc": 3000,
+      "out": 600,
+      "model": "deepseek-v4-1-flash"
+    },
+    {
+      "name": "验收",
+      "does": "对照标准检查",
+      "parallel": 1,
+      "rounds": 3,
+      "base": 20000,
+      "inc": 3000,
+      "out": 800,
+      "model": "gpt-6-3-astra"
+    }
+  ],
+  "author": "Token Passion",
+  "en": {
+    "name": "Plan, Then Act",
+    "line": "A flagship plans, a cheap model executes, the flagship checks.",
+    "fit": "Many steps, each one easy",
+    "risk": "Read the plan before it runs",
+    "stages": [
+      {
+        "name": "Plan",
+        "does": "Reads and plans"
+      },
+      {
+        "name": "Execute",
+        "does": "Follows the plan step by step"
+      },
+      {
+        "name": "Check",
+        "does": "Compares against the criteria"
+      }
+    ]
+  }
+}

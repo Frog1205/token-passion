@@ -1,0 +1,46 @@
+{
+  "id": "hybrid",
+  "name": "本地守门",
+  "line": "本地先筛，难的上云。",
+  "fit": "量大、带隐私、多数简单的活",
+  "risk": "本地会漏判，要抽查",
+  "stages": [
+    {
+      "name": "本地分拣",
+      "does": "分类、脱敏、处理简单的",
+      "parallel": 1,
+      "rounds": 40,
+      "base": 3000,
+      "inc": 0,
+      "out": 200,
+      "model": "local"
+    },
+    {
+      "name": "云端攻坚",
+      "does": "只处理挑出来的难题",
+      "parallel": 1,
+      "rounds": 6,
+      "base": 8000,
+      "inc": 2000,
+      "out": 1200,
+      "model": "gpt-6-3-astra"
+    }
+  ],
+  "author": "Token Passion",
+  "en": {
+    "name": "Local Gatekeeper",
+    "line": "Filter locally, send the hard ones to the cloud.",
+    "fit": "High volume, private, mostly simple work",
+    "risk": "Local models miss things, so spot-check",
+    "stages": [
+      {
+        "name": "Local triage",
+        "does": "Sorts, redacts, does the easy ones"
+      },
+      {
+        "name": "Cloud expert",
+        "does": "Takes only the hard ones"
+      }
+    ]
+  }
+}
