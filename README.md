@@ -75,6 +75,14 @@ The first two are the "good" thresholds from [web.dev](https://web.dev/articles/
 
 Taking over this project? Start with [AGENTS.md](AGENTS.md).
 
+## Use the effects on another site
+
+The fire, sea and star made of characters live in [`skills/glyph-fire`](skills/glyph-fire), with no dependencies.
+
+- **Claude:** download [glyph-fire.skill](https://github.com/Frog1205/token-passion/raw/main/skills/glyph-fire.skill), upload it where you manage skills, then ask for "a landing page with the glyph fire effect".
+- **Claude Code:** copy the `skills/glyph-fire` folder to `~/.claude/skills/`.
+- **By hand:** copy `glyph-fx.js` and `glyph-fx.css` from `assets/` and follow `demo.html`.
+
 ## Layout
 
 ```

@@ -1,0 +1,34 @@
+/* glyph-fx styles. Set the four ramp colours and the fonts on :root, or on any section to recolour just that part. */
+:root{--f0:#1230ff;--f1:#2c5bff;--f2:#ff6a3c;--f3:#f0321e;--gfx-hot:#ff4a22;--gfx-font:"Noto Serif SC","Songti SC","SimSun",Georgia,serif;--gfx-out:cubic-bezier(.16,1,.3,1)}
+.gfx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Heading lights up character by character */
+.gfx-word{display:inline-block;white-space:nowrap}
+.gfx-ch{display:inline-block;animation:gfx-ink 1s var(--gfx-out) backwards;animation-delay:calc(var(--i)*55ms)}
+@keyframes gfx-ink{from{transform:translateY(.45em) scale(.9);color:var(--gfx-hot);opacity:0;filter:blur(8px)}55%{color:var(--gfx-hot)}}
+
+/* Heading cools from hot to ink as it scrolls in. The text is always visible, so nothing is lost without support. */
+@supports(animation-timeline:view()){.gfx-cool{animation:gfx-cool linear both;animation-timeline:view();animation-range:entry 20% cover 42%}@keyframes gfx-cool{from{transform:translateX(var(--gfx-shift,-32px));color:var(--gfx-hot)}}}
+@media(max-width:800px){.gfx-cool{--gfx-shift:-12px}}
+
+/* Huge word or number that breathes heat */
+.gfx-heat{background:linear-gradient(0deg,var(--f0) 15%,var(--f2) 55%,var(--f3) 85%);background-size:100% 190%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gfx-heat 6s ease-in-out infinite alternate}
+@keyframes gfx-heat{from{background-position:0 0}to{background-position:0 100%}}
+
+/* Bar of flowing characters */
+.gfx-beam{height:var(--gfx-beam,26px);overflow:hidden}
+.gfx-beam>div{height:100%;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 18px calc(100% - 18px),transparent);mask:linear-gradient(90deg,transparent,#000 18px calc(100% - 18px),transparent);transition:width .8s var(--gfx-out)}
+.gfx-beam span{display:block;white-space:nowrap;width:max-content;font:900 calc(var(--gfx-beam,26px)*.77)/var(--gfx-beam,26px) var(--gfx-font);background:repeating-linear-gradient(90deg,var(--f0) 0,var(--f1) 60px,var(--f2) 230px,var(--f3) 330px,var(--f2) 400px,var(--f0) 560px);-webkit-background-clip:text;background-clip:text;color:transparent;animation:gfx-slide 46s linear infinite}
+@keyframes gfx-slide{to{transform:translateX(-50%)}}
+
+/* Button: colour rises from below on hover */
+.gfx-btn{position:relative;overflow:hidden;isolation:isolate;transition:transform .35s var(--gfx-out),color .2s}
+.gfx-btn::before{content:"";position:absolute;inset:-1px;z-index:-1;background:linear-gradient(0deg,var(--f0),var(--f2) 62%,var(--f3));transform:translateY(102%);transition:transform .55s var(--gfx-out)}
+.gfx-btn:hover{color:var(--gfx-btn-hover,#fff)}.gfx-btn:hover::before{transform:none}.gfx-btn:active{transform:scale(.96)}
+.gfx-spark{position:fixed;z-index:999;font:900 22px var(--gfx-font);pointer-events:none}
+
+/* View change */
+.gfx-swap::view-transition-old(root){animation:gfx-gone .5s var(--gfx-out) both}.gfx-swap::view-transition-new(root){animation:gfx-up .75s var(--gfx-out) both}
+@keyframes gfx-gone{to{transform:translateY(-50px);opacity:.3}}@keyframes gfx-up{from{clip-path:inset(100% 0 0)}to{clip-path:inset(0)}}
+
+@media(prefers-reduced-motion:reduce){[class*=gfx-],[class*=gfx-]::before,.gfx-beam span{animation:none!important;transition:none!important}}

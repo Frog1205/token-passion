@@ -79,6 +79,14 @@ npm run update -- --dry
 
 换人或换 AI 工具接手，先看 [AGENTS.md](AGENTS.md)。
 
+## 把动效用到别的网站
+
+字做的火、海、星，都在 [`skills/glyph-fire`](skills/glyph-fire)，不依赖第三方库。
+
+- **用 Claude**：下载 [glyph-fire.skill](https://github.com/Frog1205/token-passion/raw/main/skills/glyph-fire.skill)，在管理技能的页面上传，然后说「用字火动效做首页」。
+- **用 Claude Code**：把 `skills/glyph-fire` 文件夹复制到 `~/.claude/skills/`。
+- **直接写代码**：复制 `assets/` 里的 `glyph-fx.js` 和 `glyph-fx.css`，照着 `demo.html` 用。
+
 ## 目录
 
 ```

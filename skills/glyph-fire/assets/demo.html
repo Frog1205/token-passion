@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>字火 glyph-fx</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="glyph-fx.css">
+<style>
+:root{--bg:#fff;--ink:#0d0d12;--soft:#62626c;--line:#e3e3e7;--gut:clamp(20px,5vw,72px)}
+[data-look=sea]{--bg:#f2fbfa;--ink:#04202e;--soft:#47626c;--line:#cfe3e2;--f0:#06355e;--f1:#0a63a0;--f2:#12a3a6;--f3:#3cc9a7;--gfx-hot:#0c8f95}
+[data-look=star]{color-scheme:dark;--bg:#0a0812;--ink:#f5f1ea;--soft:#aaa3b5;--line:#2b2638;--f0:#fff1c9;--f1:#ffc04d;--f2:#f0489b;--f3:#7a4dff;--gfx-hot:#ffc04d;--gfx-btn-hover:#0a0812}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+canvas{display:block;width:100%;touch-action:pan-y}
+h1,h2{font-family:var(--gfx-font);font-weight:900;line-height:1.14;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(34px,5.2vw,74px)}
+/* The hero canvas fills the section. Text sits above it and lets the pointer through. */
+.hero{position:relative;height:clamp(640px,100svh,940px);padding:clamp(28px,6vh,72px) var(--gut);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.hero>canvas{position:absolute;inset:0;height:100%}.hero>div{position:relative;pointer-events:none}.hero button{pointer-events:auto}
+.hero h1{font-size:clamp(50px,9vw,136px)}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.gfx-btn{min-height:50px;padding:8px 26px;border:0;border-radius:99px;background:var(--ink);color:var(--bg);font:600 16px/1.5 inherit;font-family:inherit;cursor:pointer}
+.gfx-btn[aria-pressed=false]{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1.5px currentColor}
+.band{padding:clamp(56px,8vw,120px) var(--gut)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center;border-top:1px solid var(--line);padding:14px var(--gut)}.row canvas{height:150px}
+.heap{height:clamp(240px,40vw,460px);margin-top:36px}.nums{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink);padding-top:12px;text-align:center;font:900 clamp(21px,3.4vw,46px)/1.2 var(--gfx-font)}
+.bar{display:grid;grid-template-columns:5em minmax(0,1fr) 4em;gap:16px;align-items:center;margin-top:18px;--gfx-beam:40px}
+.word{margin:0;text-align:center;font:900 24vw/1.2 var(--gfx-font);letter-spacing:-.04em;white-space:nowrap}
+:focus-visible{outline:2px solid var(--gfx-hot);outline-offset:3px}
+@media(max-width:800px){.hero{justify-content:flex-start;gap:26px}}
+</style>
+</head>
+<body>
+<main>
+  <section class="hero"><canvas id="sky" aria-hidden="true"></canvas>
+    <div><h1 id="t"></h1></div>
+    <div class="acts" role="group" aria-label="形态"><button class="gfx-btn" data-to="fire">火</button><button class="gfx-btn" data-to="sea">海</button><button class="gfx-btn" data-to="star">星</button></div></section>
+  <section class="band"><h2 class="gfx-cool">字堆成山</h2><div class="heap" id="heap"></div><div class="nums" id="nums"></div></section>
+  <section id="forms"></section>
+  <section class="band"><h2 class="gfx-cool">字流成河</h2><div id="bars"></div></section>
+  <p class="word gfx-heat" id="word">炉火</p>
+</main>
+<script type="module">
+import { config, field, swarm, heap, ignite, beam, sparkOn, roll, forms, swap } from './glyph-fx.js';
+const $ = (s) => document.querySelector(s);
+const looks = {
+  fire: { title: ['让每个字', '都烧起来'], word: '炉火', chars: '词元火焚烧炉光热字句问答想写码算推理图文声意言语思学习记忆读行走看听说做改查找试错对成为你我他们何时今明日月天地人心手口' },
+  sea: { title: ['潮水', '由字写成'], word: '沧海', chars: '海潮浪波涛流深蓝风帆舟岸沙鱼鲸珊瑚贝珠月汐雨云雾湾港岛礁泉江河湖溪水冰雪远行归来听见回声无尽宽阔' },
+  star: { title: ['一颗星', '正在说话'], word: '星辰', chars: '星辰宇宙光年轨道银河梦夜空明灭引力尘埃旋转永恒瞬间远方歌声回响节拍心跳电波频率呼吸闪烁' },
+};
+const data = [12, 90, 260, 620];
+let live = [];
+function show(k) {
+  const L = looks[k];
+  live.forEach((x) => x.stop()); document.documentElement.dataset.look = k; config({ chars: L.chars });
+  ignite($('#t'), L.title); $('#word').textContent = L.word;
+  document.querySelectorAll('[data-to]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.to === k));
+  $('#bars').innerHTML = [0.92, 0.55, 0.21].map((v, i) => `<div class="bar"><span>${['甲', '乙', '丙'][i]}</span>${beam(v, i + 1)}<b>${Math.round(v * 100)}%</b></div>`).join('');
+  // A canvas keeps its first context type, so give each shape a fresh one.
+  const old = $('#sky'), cv = old.cloneNode(); old.replaceWith(cv);
+  live = [field(cv, { shape: k }), heap($('#heap'), data), ...[...document.querySelectorAll('[data-form]')].map((c) => swarm(c, c.dataset.form))];
+}
+$('#nums').innerHTML = data.map(() => '<span></span>').join(''); [...$('#nums').children].forEach((e, i) => roll(e, data[i]));
+$('#forms').innerHTML = Object.keys(forms).map((f) => `<div class="row"><h2>${f}</h2><canvas data-form="${f}" aria-hidden="true"></canvas></div>`).join('');
+document.querySelectorAll('[data-to]').forEach((b) => { b.onclick = () => swap(() => show(b.dataset.to)); });
+sparkOn();
+const q = new URLSearchParams(location.search).get('look');
+show(looks[q] ? q : 'fire');
+</script>
+</body>
+</html>

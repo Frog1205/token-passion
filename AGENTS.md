@@ -32,3 +32,6 @@
 - 速度的及格线和波动范围在 `loop.mjs` 的 `limits`。前后两次必须在同一台机器上量，所以 verify 会先量一遍改之前的。
 - 许愿只认站主本人开的、贴了 `rsi` 标签的 Issue。
 - 页面上不出现「示例」「例如」这类模板字样。没有真实数据时说清是假想的。
+
+## 动效 skill
+`skills/glyph-fire/` 是给其他网站用的独立版动效，和本站 `src/js/fx/` 是两份代码，互不影响。改了文件夹要重新打包：在 `skills/` 里删掉旧的 `glyph-fire.skill`，再运行 `zip -r glyph-fire.skill glyph-fire`。
