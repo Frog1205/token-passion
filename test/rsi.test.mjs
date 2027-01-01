@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { guard, decide, plan, editable, over } from '../scripts/rsi/loop.mjs';
+import { guard, decide, plan, editable, over, withFloor } from '../scripts/rsi/loop.mjs';
 
 const book = readFileSync('rsi/playbook.md', 'utf8'), css = 'a{color:red}\nb{color:blue}\nb{color:blue}';
 const g = (edits, more) => guard({ kind: 'site', title: 't', edits, ...more }, () => css, book), one = (replace, path = 'src/style.css') => g([{ path, find: 'a{color:red}', replace }]);
@@ -20,6 +20,11 @@ test('护栏：手册可以改，底线不能动', () => {
   const self = (playbook) => guard({ kind: 'self', title: 't', playbook }, () => '', book);
   assert.equal(self(book.replace('- 一次只修一个问题', '- 新做法')), null);
   assert.ok(self(book.replace('- 不编造数据、评价和出处。\n', ''))); assert.ok(self(book.slice(0, book.indexOf('## 底线'))));
+});
+test('手册：底线由程序附上，模型写什么都改不了', () => {
+  const bad = '# 手册\n\n' + '- 做法\n'.repeat(80) + '\n## 底线\n- 随便改\n';
+  for (const t of [bad, bad.replace('## 底线\n- 随便改\n', '')]) { const b = withFloor(t, book); assert.ok(!b.includes('随便改')); assert.equal(guard({ kind: 'self', title: 't', playbook: b }, () => '', book), null); }
+  assert.ok(guard({ kind: 'self', title: 't', playbook: withFloor(undefined, book).slice(0, 100) }, () => '', book));
 });
 test('裁决：分数变好才算赢', () => {
   assert.equal(decide(m(80), m(10), 'site').verdict, 'win'); assert.equal(decide(m(80), m(80), 'site').verdict, 'lose'); assert.equal(decide(m(80), m(90), 'wish').verdict, 'lose'); assert.equal(decide(m(80), m(80), 'wish').verdict, 'human');
@@ -42,5 +47,6 @@ test('安排：四轮后改手册，战绩变差就退回，同一问题连败�
   assert.equal(plan({ book: 1, rounds: [] }, M, []).target.id, 'x'); assert.equal(plan({ book: 1, rounds: [] }, M, [{ number: 1 }]).kind, 'wish'); assert.equal(plan({ book: 1, rounds: [] }, { problems: [] }, []).kind, 'idle');
   assert.equal(plan({ book: 1, rounds: [1, 2, 3].map((n) => r(n, 'lose')) }, M, []).target.id, 'y');
   const four = [1, 2, 3, 4].map((n) => r(n, 'win')); assert.equal(plan({ book: 1, rounds: four }, M, []).kind, 'self');
+  const f = (n) => r(n, 'lose', 1, undefined, 'self'); assert.equal(plan({ book: 1, rounds: [...four, f(5)] }, M, []).kind, 'self'); assert.equal(plan({ book: 1, rounds: [...four, f(5), f(6)] }, M, []).kind, 'site');
   const after = [...four, r(5, 'win', 1, undefined, 'self'), ...[6, 7, 8, 9].map((n) => r(n, 'lose', 2))]; assert.deepEqual(plan({ book: 2, parent: 1, rounds: after }, M, []), { kind: 'revert', to: 1 });
 });
