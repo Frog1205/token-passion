@@ -126,12 +126,12 @@ test('调研数据自洽', () => {
 
 test('视频 token：公式和页面上的数字一致', () => {
   assert.equal(videoTokens(1920, 1080, 24, 5), 243000); assert.equal(videoTokens(1280, 720, 24, 5), 108000);
-  const dim = { w: 1280, h: 720, fps: 24 }, by = Object.fromEntries(data.video.models.map((m) => [m.id, m])), at = (id, size, sec) => videoOf(by[id], size, dim, sec);
-  const d = at('seedance-2-0', '720p', 60 * 90 * 3);
+  const dim = { w: 1280, h: 720, fps: 24 }, at = (m, sec, size = '720p') => videoOf(m, size, dim, sec); // 样例价格，不用实时数据
+  const d = at({ by: 'token', price: { '720p': 7 } }, 60 * 90 * 3);
   assert.equal(Math.round(d.tokens / 1e7), 35); assert.ok(d.cost / 60 > 15 && d.cost / 60 < 80); // 公开估算每集 15 到 80 美元
-  assert.ok(Math.abs(at('gemini-omni', '720p', 10).cost - 0.7) < 0.01); // 官网写 10 秒约 0.70 美元
-  assert.equal(at('gemini-omni', '480p', 10), null);
-  assert.ok(Math.abs(at('happywan', '720p', 10).cost - 1) < 1e-9 && at('happywan', '720p', 10).real === false);
+  const g = { by: 'token', perSec: { '720p': 5792 }, price: { '720p': 12 } };
+  assert.ok(Math.abs(at(g, 10).cost - 0.7) < 0.01); assert.equal(at(g, 10, '480p'), null); // 官网写 10 秒约 0.70 美元
+  const w = at({ by: 'sec', price: { '720p': 0.1 } }, 10); assert.ok(Math.abs(w.cost - 1) < 1e-9 && w.real === false);
   for (const m of data.video.models) { assert.match(m.src, /^https:/); assert.ok(m.by === 'token' || m.by === 'sec'); }
   assert.ok(Math.abs(videoTokens(1280, 720, 24, 60) / 1.3e6 - 1) < 0.01); // 账本里「720p 每分钟约 130 万」
   const q = videoTokens(1920, 1080, 24, 1) / videoTokens(854, 480, 24, 1); assert.ok(q > 4.9 && q < 5.2); // 焚诀里「五分之一」
@@ -140,11 +140,18 @@ test('视频 token：公式和页面上的数字一致', () => {
 });
 
 test('度量衡：换算可逆，成本和手算一致', () => {
-  const M = data.prices.models, o = M['claude-opus'], d = M['deepseek-flash'];
+  // 用固定的样例价格：真实价格会自动更新，不能写进测试
+  const o = { miss: 4, hit: 0.2, write: 5, out: 20, tok: { zh: 1.4 } }, d = { miss: 0.3, hit: 0.006, write: 0.3, out: 1.2, off: 0.5, tok: { zh: 0.86 } };
   assert.ok(Math.abs(workCost(o, 1e6, { hit: 0.5, out: 0.1 }) - (0.45 * 0.2 + 0.45 * 5 + 0.1 * 20)) < 1e-9);
   assert.ok(Math.abs(workCost(o, 1e6, { hit: 0, out: 0.7 }) - (0.3 * 4 + 0.7 * 20)) < 1e-9);
   assert.equal(workCost(d, 1e6, { hit: 0, out: 0 }, true), 0.15); assert.equal(workCost(o, 1e6, { hit: 0, out: 0 }, true), 4);
   const x = swap(o, d, 1e6, 'zh'); assert.ok(x.known && Math.abs(swap(d, o, x.tokens, 'zh').tokens - 1e6) < 1e-6);
-  assert.deepEqual(swap(o, M['grok'], 5, 'zh'), { tokens: 5, known: false });
-  for (const m of Object.values(M)) if (m.maker) assert.match(data.prices.makers[m.maker].src, /^https:/);
+  assert.deepEqual(swap(o, {}, 5, 'zh'), { tokens: 5, known: false });
+  for (const m of Object.values(data.prices.models)) assert.match(data.prices.makers[m.maker].src, /^https:/);
+});
+
+test('价格和版本变了，测试也不该失败', () => {
+  // 防止有人把实时价格写死进测试，那样自动更新会被卡住
+  const src = readFileSync(new URL(import.meta.url), 'utf8'), uses = [...src.matchAll(/data\.(prices|video)\.models\[['"]/g)];
+  assert.equal(uses.length, 0);
 });
