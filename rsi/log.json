@@ -49,6 +49,16 @@
       "before": 15,
       "after": 0,
       "book": 1
+    },
+    {
+      "n": 5,
+      "date": "2027-01-01",
+      "kind": "self",
+      "title": "没能给出合规的方案",
+      "verdict": "lose",
+      "why": "改动了底线",
+      "before": 0,
+      "book": 1
     }
   ]
 }
