@@ -1,6 +1,6 @@
 {
   "asOf": "2027-01-01",
-  "usdCny": 7.0,
+  "usdCny": 7,
   "makers": {
     "anthropic": {
       "name": "Anthropic",
@@ -269,7 +269,7 @@
       "out": 3.1,
       "tok": {
         "zh": 0.8,
-        "en": 1.0,
+        "en": 1,
         "code": 1.01
       },
       "tokBy": "实测"
